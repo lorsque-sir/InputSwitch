@@ -10,6 +10,9 @@ class RuleEngine: ObservableObject {
 
     init() {
         fallbackInputSourceID = UserDefaults.standard.string(forKey: Constants.fallbackInputSourceKey)
+        if fallbackInputSourceID == nil {
+            fallbackInputSourceID = DefaultRulesProvider.weType
+        }
     }
 
     func loadRules() {

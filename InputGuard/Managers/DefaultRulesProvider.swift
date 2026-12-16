@@ -26,22 +26,22 @@ enum DefaultRulesProvider {
     static let weTypeName = "微信输入法"
 
     static let allPresets: [Preset] = [
-        // 开发工具 → ABC
-        Preset(appBundleID: "com.apple.dt.Xcode", appName: "Xcode", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
-        Preset(appBundleID: "com.todesktop.230313mzl4w4u92", appName: "Cursor", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
-        Preset(appBundleID: "com.microsoft.VSCode", appName: "Visual Studio Code", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
-        Preset(appBundleID: "com.google.android.studio", appName: "Android Studio", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
-        Preset(appBundleID: "dev.zed.Zed", appName: "Zed", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
-        Preset(appBundleID: "cn.trae.app", appName: "Trae CN", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
-        Preset(appBundleID: "com.trae.app", appName: "Trae", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
-        Preset(appBundleID: "com.torusknot.SourceTreeNotMAS", appName: "Sourcetree", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
-        Preset(appBundleID: "cn.apifox.app", appName: "Apifox", inputSourceID: abc, inputSourceName: abcName, category: .devTool),
+        // 开发工具 → 微信输入法（用户在 WeType 内用 Shift 切中英文，避免系统 ABC 被重置问题）
+        Preset(appBundleID: "com.apple.dt.Xcode", appName: "Xcode", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
+        Preset(appBundleID: "com.todesktop.230313mzl4w4u92", appName: "Cursor", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
+        Preset(appBundleID: "com.microsoft.VSCode", appName: "Visual Studio Code", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
+        Preset(appBundleID: "com.google.android.studio", appName: "Android Studio", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
+        Preset(appBundleID: "dev.zed.Zed", appName: "Zed", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
+        Preset(appBundleID: "cn.trae.app", appName: "Trae CN", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
+        Preset(appBundleID: "com.trae.app", appName: "Trae", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
+        Preset(appBundleID: "com.torusknot.SourceTreeNotMAS", appName: "Sourcetree", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
+        Preset(appBundleID: "cn.apifox.app", appName: "Apifox", inputSourceID: weType, inputSourceName: weTypeName, category: .devTool),
 
-        // 终端 → ABC
-        Preset(appBundleID: "com.apple.Terminal", appName: "Terminal", inputSourceID: abc, inputSourceName: abcName, category: .terminal),
-        Preset(appBundleID: "com.googlecode.iterm2", appName: "iTerm2", inputSourceID: abc, inputSourceName: abcName, category: .terminal),
-        Preset(appBundleID: "dev.warp.Warp-Stable", appName: "Warp", inputSourceID: abc, inputSourceName: abcName, category: .terminal),
-        Preset(appBundleID: "com.mitchellh.ghostty", appName: "Ghostty", inputSourceID: abc, inputSourceName: abcName, category: .terminal),
+        // 终端 → 微信输入法
+        Preset(appBundleID: "com.apple.Terminal", appName: "Terminal", inputSourceID: weType, inputSourceName: weTypeName, category: .terminal),
+        Preset(appBundleID: "com.googlecode.iterm2", appName: "iTerm2", inputSourceID: weType, inputSourceName: weTypeName, category: .terminal),
+        Preset(appBundleID: "dev.warp.Warp-Stable", appName: "Warp", inputSourceID: weType, inputSourceName: weTypeName, category: .terminal),
+        Preset(appBundleID: "com.mitchellh.ghostty", appName: "Ghostty", inputSourceID: weType, inputSourceName: weTypeName, category: .terminal),
 
         // 通讯聊天 → 微信输入法
         Preset(appBundleID: "com.tencent.xinWeChat", appName: "微信", inputSourceID: weType, inputSourceName: weTypeName, category: .communication),
@@ -59,7 +59,7 @@ enum DefaultRulesProvider {
 
         // AI 助手 → 微信输入法
         Preset(appBundleID: "com.bot.pc.doubao", appName: "豆包", inputSourceID: weType, inputSourceName: weTypeName, category: .aiAssistant),
-        Preset(appBundleID: "com.google.GeminiMacOS", appName: "Gemini", inputSourceID: abc, inputSourceName: abcName, category: .aiAssistant),
+        Preset(appBundleID: "com.google.GeminiMacOS", appName: "Gemini", inputSourceID: weType, inputSourceName: weTypeName, category: .aiAssistant),
     ]
 
     static func detectInstalledPresets() -> [Preset] {

@@ -41,11 +41,17 @@ class StatusBarController {
 
     private func setupStatusItem() {
         if let button = statusItem.button {
-            let image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "InputGuard")
-            image?.isTemplate = true
-            button.image = image
+            let config = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
+            if let image = NSImage(systemSymbolName: "keyboard.badge.ellipsis", accessibilityDescription: "InputGuard")?
+                .withSymbolConfiguration(config) {
+                image.isTemplate = true
+                button.image = image
+            } else {
+                button.title = "⌨️"
+            }
         }
         statusItem.menu = menu
+        updateIcon()
     }
 
     func updateIcon() {
@@ -55,12 +61,20 @@ class StatusBarController {
             let flagEmoji = flagForInputSource(inputSourceManager.currentInputSourceID)
             button.title = flagEmoji
             button.image = nil
+            button.imagePosition = .noImage
         } else {
             button.title = ""
-            let image = NSImage(systemSymbolName: "keyboard", accessibilityDescription: "InputGuard")
-            image?.isTemplate = true
-            button.image = image
+            let config = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
+            if let image = NSImage(systemSymbolName: "keyboard.badge.ellipsis", accessibilityDescription: "InputGuard")?
+                .withSymbolConfiguration(config) {
+                image.isTemplate = true
+                button.image = image
+                button.imagePosition = .imageOnly
+            } else {
+                button.title = "⌨️"
+            }
         }
+        buildMenu()
     }
 
     func refreshMenu() {
