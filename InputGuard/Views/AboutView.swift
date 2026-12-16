@@ -38,7 +38,7 @@ struct AboutView: View {
                 .padding(.horizontal, 40)
 
             Button(String(localized: "Check for Updates")) {
-                (NSApp.delegate as? AppDelegate)?.updateManager.checkForUpdates()
+                AppDelegate.shared?.updateManager.checkForUpdates()
             }
 
             Spacer()

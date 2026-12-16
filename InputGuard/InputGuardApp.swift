@@ -6,20 +6,18 @@ struct InputGuardApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
+        // LSUIElement 应用不使用 Settings 场景（在此类应用中不可靠），
+        // 设置窗口由 AppDelegate.openSettingsWindow() 通过 NSWindow 手动管理
         Settings {
-            SettingsView()
-                .environmentObject(appDelegate.inputSourceManager)
-                .environmentObject(appDelegate.ruleEngine)
-                .environmentObject(appDelegate.guardEngine)
-                .environmentObject(appDelegate.permissionManager)
-                .environmentObject(appDelegate.soundManager)
-                .environmentObject(appDelegate.notificationManager)
-                .environmentObject(appDelegate.launchAtLoginManager)
+            EmptyView()
         }
     }
 }
 
 class AppDelegate: NSObject, NSApplicationDelegate {
+    /// 全局引用（@NSApplicationDelegateAdaptor 下 NSApp.delegate 是 SwiftUI 包装器，不可直接强转）
+    static private(set) weak var shared: AppDelegate?
+
     let inputSourceManager = InputSourceManager()
     let appSwitchMonitor = AppSwitchMonitor()
     let ruleEngine = RuleEngine()
@@ -34,7 +32,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusBarController: StatusBarController?
     private var indicatorController: IndicatorWindowController?
 
+    /// 手动管理的设置窗口（LSUIElement 应用中 SwiftUI Settings 场景不可靠）
+    private var settingsWindow: NSWindow?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AppDelegate.shared = self
         ruleEngine.loadRules()
         inputSourceManager.startObserving()
 
@@ -57,6 +59,75 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         appSwitchMonitor.startMonitoring()
+    }
+
+    /// 用户点击 Dock 图标时打开设置窗口
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        if !flag {
+            openSettingsWindow()
+        }
+        return true
+    }
+
+    /// 打开设置窗口（手动 NSWindow + NSHostingView，兼容 LSUIElement）
+    /// 使用 async dispatch 确保跳出 NSMenu 事件追踪循环后再显示窗口
+    func openSettingsWindow() {
+        DispatchQueue.main.async { [self] in
+            showOrCreateSettingsWindow()
+        }
+    }
+
+    private func showOrCreateSettingsWindow() {
+        // 如果设置窗口已存在，直接激活
+        if let window = settingsWindow {
+            NSApp.setActivationPolicy(.regular)
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+
+        let settingsView = SettingsView()
+            .environmentObject(inputSourceManager)
+            .environmentObject(ruleEngine)
+            .environmentObject(guardEngine)
+            .environmentObject(permissionManager)
+            .environmentObject(soundManager)
+            .environmentObject(notificationManager)
+            .environmentObject(launchAtLoginManager)
+
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 700, height: 480),
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "InputGuard Settings"
+        window.minSize = NSSize(width: 600, height: 400)
+        window.contentView = NSHostingView(rootView: settingsView)
+        window.center()
+        window.isReleasedWhenClosed = false
+
+        settingsWindow = window
+
+        // 窗口关闭时恢复为 accessory 策略（隐藏 Dock 图标）
+        NotificationCenter.default.addObserver(
+            forName: NSWindow.willCloseNotification,
+            object: window,
+            queue: .main
+        ) { [weak self] _ in
+            self?.settingsWindow = nil
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                let hasVisibleWindows = NSApp.windows.contains { $0.isVisible && !($0 is NSPanel) }
+                if !hasVisibleWindows {
+                    NSApp.setActivationPolicy(.accessory)
+                }
+            }
+        }
+
+        // 先切换策略，再显示窗口，最后激活应用
+        NSApp.setActivationPolicy(.regular)
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     private func setupAppSwitchHandler() {

@@ -196,43 +196,9 @@ class StatusBarController {
     }
 
     @objc private func openSettings() {
-        // LSUIElement 应用需要临时切换为 regular 策略才能显示窗口
-        NSApp.setActivationPolicy(.regular)
-        NSApp.activate(ignoringOtherApps: true)
-
-        if #available(macOS 14.0, *) {
-            NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-        } else {
-            NSApp.sendAction(Selector(("showPreferencesWindow:")), to: nil, from: nil)
-        }
-
-        // 监听设置窗口关闭后恢复为 accessory 策略（隐藏 Dock 图标）
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            self.observeSettingsWindowClose()
-        }
-    }
-
-    private func observeSettingsWindowClose() {
-        guard let settingsWindow = NSApp.windows.first(where: {
-            $0.isVisible && $0.title.contains("Settings") || $0.title.contains("设置") || $0.identifier?.rawValue.contains("settings") == true
-        }) ?? NSApp.windows.first(where: { $0.isVisible && $0 != NSApp.mainWindow }) else {
-            return
-        }
-
-        NotificationCenter.default.addObserver(
-            forName: NSWindow.willCloseNotification,
-            object: settingsWindow,
-            queue: .main
-        ) { [weak self] _ in
-            guard let self else { return }
-            // 检查是否还有其他可见窗口，没有的话恢复 accessory 策略
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                let hasVisibleWindows = NSApp.windows.contains { $0.isVisible && !($0 is NSPanel) }
-                if !hasVisibleWindows {
-                    NSApp.setActivationPolicy(.accessory)
-                }
-            }
-            NotificationCenter.default.removeObserver(self, name: NSWindow.willCloseNotification, object: settingsWindow)
+        // 通过 static 引用调用（@NSApplicationDelegateAdaptor 下 NSApp.delegate 不可强转为 AppDelegate）
+        DispatchQueue.main.async {
+            AppDelegate.shared?.openSettingsWindow()
         }
     }
 

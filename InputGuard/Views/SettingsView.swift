@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// 侧边栏导航风格的设置窗口（类似 InputSwitcher / 系统偏好设置）
 struct SettingsView: View {
     @EnvironmentObject var inputSourceManager: InputSourceManager
     @EnvironmentObject var ruleEngine: RuleEngine
@@ -9,28 +10,57 @@ struct SettingsView: View {
     @EnvironmentObject var notificationManager: NotificationManager
     @EnvironmentObject var launchAtLoginManager: LaunchAtLoginManager
 
-    var body: some View {
-        TabView {
-            RuleListView()
-                .tabItem {
-                    Label(String(localized: "Rules"), systemImage: "list.bullet")
-                }
+    enum SettingsTab: String, CaseIterable, Identifiable {
+        case rules = "rules"
+        case general = "general"
+        case guard_ = "guard"
+        case about = "about"
 
-            GeneralSettingsView()
-                .tabItem {
-                    Label(String(localized: "General"), systemImage: "gear")
-                }
+        var id: String { rawValue }
 
-            GuardSettingsView()
-                .tabItem {
-                    Label(String(localized: "Guard"), systemImage: "shield")
-                }
-
-            AboutView()
-                .tabItem {
-                    Label(String(localized: "About"), systemImage: "info.circle")
-                }
+        var title: String {
+            switch self {
+            case .rules: String(localized: "Rules")
+            case .general: String(localized: "General")
+            case .guard_: String(localized: "Guard")
+            case .about: String(localized: "About")
+            }
         }
-        .frame(width: 520, height: 440)
+
+        var icon: String {
+            switch self {
+            case .rules: "list.bullet.rectangle"
+            case .general: "gearshape"
+            case .guard_: "shield.checkered"
+            case .about: "info.circle"
+            }
+        }
+    }
+
+    @State private var selectedTab: SettingsTab = .rules
+
+    var body: some View {
+        NavigationSplitView {
+            List(SettingsTab.allCases, selection: $selectedTab) { tab in
+                Label(tab.title, systemImage: tab.icon)
+                    .tag(tab)
+            }
+            .listStyle(.sidebar)
+            .navigationSplitViewColumnWidth(min: 160, ideal: 180, max: 220)
+        } detail: {
+            Group {
+                switch selectedTab {
+                case .rules:
+                    RuleListView()
+                case .general:
+                    GeneralSettingsView()
+                case .guard_:
+                    GuardSettingsView()
+                case .about:
+                    AboutView()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
     }
 }
