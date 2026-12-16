@@ -21,6 +21,7 @@
 		3C27F61C5C7E9346EC71F0E5 /* AddRuleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D4C2EFA96E74C9947CD36E /* AddRuleView.swift */; };
 		3D81D17009A51FC78AB7E809 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D93A67B71A3DD3845622DE7 /* HotkeyManager.swift */; };
 		4245515ADD40C6C2242215AF /* IndicatorWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAEA4F27AD1AB1C6801D5F0E /* IndicatorWindowController.swift */; };
+		526CB29CF293B3911F5A15CF /* DefaultRulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16AD7AEBC708C17B7E6F4BDB /* DefaultRulesProvider.swift */; };
 		5772B751267945055A99A778 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3DB5552DA223D285813CC30 /* Constants.swift */; };
 		5F96A8CEF8D842C3555CE127 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDEC782F2EB12E8F6B90A5D0 /* StatusBarController.swift */; };
 		680739D92D3D4AB1D639FF97 /* AppSwitchMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DC3B27C66BC7D45F5A48AB /* AppSwitchMonitor.swift */; };
@@ -39,6 +40,7 @@
 /* Begin PBXFileReference section */
 		023036C90787B2C5815597DD /* UpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateManager.swift; sourceTree = "<group>"; };
 		0E035B298D942AB7EDA0C0C4 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		16AD7AEBC708C17B7E6F4BDB /* DefaultRulesProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultRulesProvider.swift; sourceTree = "<group>"; };
 		25EC7F5314D84814EE981C12 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
 		27A882FBAD9878DD1854A534 /* RuleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleListView.swift; sourceTree = "<group>"; };
 		2B63D07E10667FAF7EBC7A43 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
@@ -157,6 +159,7 @@
 			isa = PBXGroup;
 			children = (
 				D4DC3B27C66BC7D45F5A48AB /* AppSwitchMonitor.swift */,
+				16AD7AEBC708C17B7E6F4BDB /* DefaultRulesProvider.swift */,
 				3D93A67B71A3DD3845622DE7 /* HotkeyManager.swift */,
 				938E93C86B76FB67C2E89DC8 /* InputGuardEngine.swift */,
 				B8842BB02C737319A9D1FBCD /* InputSourceManager.swift */,
@@ -258,6 +261,7 @@
 				D88FF9CDB8C5FB9DED0A5D7A /* AppRule.swift in Sources */,
 				680739D92D3D4AB1D639FF97 /* AppSwitchMonitor.swift in Sources */,
 				5772B751267945055A99A778 /* Constants.swift in Sources */,
+				526CB29CF293B3911F5A15CF /* DefaultRulesProvider.swift in Sources */,
 				0D94489D2D1853BBE6B76643 /* GeneralSettingsView.swift in Sources */,
 				293949C5336C47E68F2F3019 /* GuardSettingsView.swift in Sources */,
 				3D81D17009A51FC78AB7E809 /* HotkeyManager.swift in Sources */,

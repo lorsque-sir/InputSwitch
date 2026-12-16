@@ -9,6 +9,7 @@ enum Constants {
     static let indicatorEnabledKey = "InputGuard_IndicatorEnabled"
     static let menuBarFlagEnabledKey = "InputGuard_MenuBarFlagEnabled"
     static let hasCompletedOnboardingKey = "InputGuard_HasCompletedOnboarding"
+    static let hasLoadedDefaultRulesKey = "InputGuard_HasLoadedDefaultRules"
 
     static let defaultHotkey = "⌘⌥P"
     static let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"

@@ -6,6 +6,7 @@ struct RuleListView: View {
 
     @State private var showingAddRule = false
     @State private var editingRule: AppRule?
+    @State private var showingResetConfirm = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -65,10 +66,15 @@ struct RuleListView: View {
             }
 
             HStack {
-                Text("\(ruleEngine.rules.count) rules")
+                Text("\(ruleEngine.rules.count) \(String(localized: "rules"))")
                     .foregroundStyle(.secondary)
                     .font(.caption)
                 Spacer()
+
+                Button(String(localized: "Reset to Defaults")) {
+                    showingResetConfirm = true
+                }
+
                 Button(String(localized: "Export")) {
                     exportRules()
                 }
@@ -77,6 +83,14 @@ struct RuleListView: View {
                 Button(String(localized: "Import")) {
                     importRules()
                 }
+            }
+            .alert(String(localized: "Reset to default rules?"), isPresented: $showingResetConfirm) {
+                Button(String(localized: "Reset"), role: .destructive) {
+                    ruleEngine.resetToDefaults()
+                }
+                Button(String(localized: "Cancel"), role: .cancel) {}
+            } message: {
+                Text("This will replace all current rules with defaults based on your installed apps.")
             }
         }
         .padding()

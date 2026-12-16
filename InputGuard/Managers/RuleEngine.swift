@@ -13,13 +13,38 @@ class RuleEngine: ObservableObject {
     }
 
     func loadRules() {
-        guard let data = UserDefaults.standard.data(forKey: rulesKey) else { return }
-        do {
-            rules = try JSONDecoder().decode([AppRule].self, from: data)
-            Logger.shared.log("Loaded \(rules.count) rules")
-        } catch {
-            Logger.shared.log("Failed to load rules: \(error)")
+        if let data = UserDefaults.standard.data(forKey: rulesKey) {
+            do {
+                rules = try JSONDecoder().decode([AppRule].self, from: data)
+                Logger.shared.log("Loaded \(rules.count) rules")
+                return
+            } catch {
+                Logger.shared.log("Failed to load rules: \(error)")
+            }
         }
+
+        if !UserDefaults.standard.bool(forKey: Constants.hasLoadedDefaultRulesKey) {
+            loadDefaultRules()
+        }
+    }
+
+    func loadDefaultRules() {
+        let defaults = DefaultRulesProvider.generateDefaultRules()
+        guard !defaults.isEmpty else {
+            Logger.shared.log("No default rules applicable for installed apps")
+            return
+        }
+        rules = defaults
+        saveRules()
+        UserDefaults.standard.set(true, forKey: Constants.hasLoadedDefaultRulesKey)
+        Logger.shared.log("Loaded \(defaults.count) default rules based on installed apps")
+    }
+
+    func resetToDefaults() {
+        UserDefaults.standard.set(false, forKey: Constants.hasLoadedDefaultRulesKey)
+        rules = []
+        UserDefaults.standard.removeObject(forKey: rulesKey)
+        loadDefaultRules()
     }
 
     func saveRules() {
