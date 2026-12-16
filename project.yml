@@ -1,0 +1,41 @@
+name: InputGuard
+options:
+  bundleIdPrefix: com.inputguard
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.6.0"
+
+settings:
+  base:
+    ARCHS: "$(ARCHS_STANDARD)"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    SWIFT_VERSION: "5.9"
+    PRODUCT_BUNDLE_IDENTIFIER: com.inputguard.InputGuard
+
+targets:
+  InputGuard:
+    type: application
+    platform: macOS
+    sources:
+      - InputGuard
+    settings:
+      base:
+        INFOPLIST_FILE: InputGuard/Info.plist
+        CODE_SIGN_ENTITLEMENTS: InputGuard/InputGuard.entitlements
+        PRODUCT_NAME: InputGuard
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: false
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        COMBINE_HIDPI_IMAGES: true
+    dependencies:
+      - package: Sparkle
+    entitlements:
+      path: InputGuard/InputGuard.entitlements

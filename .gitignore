@@ -1,0 +1,17 @@
+.DS_Store
+*.xcuserstate
+xcuserdata/
+DerivedData/
+build/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xcworkspace
+!*.xcodeproj/project.xcworkspace
+*.moved-aside
+*.hmap
+*.ipa
+.build/
+Packages/
+.swiftpm/

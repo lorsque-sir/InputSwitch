@@ -1,0 +1,490 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00BBE07D105AE442582FC52D /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 27D2A16E6788DD5C5B139155 /* Sparkle */; };
+		0A586A4B7BA39CD5AE75355A /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9570F86EA5636D948037BA53 /* SettingsView.swift */; };
+		0D71D67104C734E107CA0884 /* InputSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54AD1DAC1FF241ACB5154BD9 /* InputSource.swift */; };
+		0D94489D2D1853BBE6B76643 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFD625769CBAB7CB6A57CFD /* GeneralSettingsView.swift */; };
+		0E7B3F3B61806BA5BE647A07 /* InputGuardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCEBC4BD2E73E75021872F6F /* InputGuardApp.swift */; };
+		1481AD1EAB26DADC17518C33 /* RuleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1F7A6D28A326174B20AF373 /* RuleEngine.swift */; };
+		20F81AF4EB2135CDB15C4780 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC41AF98C72607617A3A1A38 /* Logger.swift */; };
+		293949C5336C47E68F2F3019 /* GuardSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC4530CEF6F0BB5199A2E1F7 /* GuardSettingsView.swift */; };
+		2AD35BBF52A65F65FCD8D5D6 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307CC191FC4234F1F1406610 /* OnboardingView.swift */; };
+		2EF66D81BCD6954831850A20 /* InputGuardEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 938E93C86B76FB67C2E89DC8 /* InputGuardEngine.swift */; };
+		2FBFC1964E6EA436CD7C2FEB /* InputSourceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8842BB02C737319A9D1FBCD /* InputSourceManager.swift */; };
+		3C27F61C5C7E9346EC71F0E5 /* AddRuleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D4C2EFA96E74C9947CD36E /* AddRuleView.swift */; };
+		3D81D17009A51FC78AB7E809 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D93A67B71A3DD3845622DE7 /* HotkeyManager.swift */; };
+		4245515ADD40C6C2242215AF /* IndicatorWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EAEA4F27AD1AB1C6801D5F0E /* IndicatorWindowController.swift */; };
+		5772B751267945055A99A778 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3DB5552DA223D285813CC30 /* Constants.swift */; };
+		5F96A8CEF8D842C3555CE127 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDEC782F2EB12E8F6B90A5D0 /* StatusBarController.swift */; };
+		680739D92D3D4AB1D639FF97 /* AppSwitchMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DC3B27C66BC7D45F5A48AB /* AppSwitchMonitor.swift */; };
+		70786DB9D3FD0E9D853FC9D7 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 46AC55F97DCE7C016302D762 /* Localizable.xcstrings */; };
+		761D882020119233C4F201C5 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B2A291A9EF58C13A4FC19FC /* NotificationManager.swift */; };
+		82E8CD451392DFB154A5B9ED /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F8873B06B200CD29C91A165 /* SoundManager.swift */; };
+		9391CC393A31A748A76E13B1 /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EC7F5314D84814EE981C12 /* LaunchAtLoginManager.swift */; };
+		9D3A6CEC2988C0604AD9A129 /* RuleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A882FBAD9878DD1854A534 /* RuleListView.swift */; };
+		AB6D54D805A5E450E76AEB32 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E035B298D942AB7EDA0C0C4 /* AboutView.swift */; };
+		B77EC9604CD03CC809BD9290 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B63D07E10667FAF7EBC7A43 /* PermissionManager.swift */; };
+		D88FF9CDB8C5FB9DED0A5D7A /* AppRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4401F6325A2AD7A6D76D1B /* AppRule.swift */; };
+		E25FD2A28117C01B134E8819 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7F17FA7AA19D1DB9FB7AB36F /* Assets.xcassets */; };
+		FD004801C27A3649F0F46460 /* UpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023036C90787B2C5815597DD /* UpdateManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		023036C90787B2C5815597DD /* UpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateManager.swift; sourceTree = "<group>"; };
+		0E035B298D942AB7EDA0C0C4 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		25EC7F5314D84814EE981C12 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
+		27A882FBAD9878DD1854A534 /* RuleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleListView.swift; sourceTree = "<group>"; };
+		2B63D07E10667FAF7EBC7A43 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		2F8873B06B200CD29C91A165 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
+		307CC191FC4234F1F1406610 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		3D93A67B71A3DD3845622DE7 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
+		44CD0B8DF028B73EBE8C5A66 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		46AC55F97DCE7C016302D762 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		54AD1DAC1FF241ACB5154BD9 /* InputSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputSource.swift; sourceTree = "<group>"; };
+		5F43BD3A590615E155B259B3 /* InputGuard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = InputGuard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		63B71CFF63F4CB7D9C3F4473 /* InputGuard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = InputGuard.entitlements; sourceTree = "<group>"; };
+		6C4401F6325A2AD7A6D76D1B /* AppRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRule.swift; sourceTree = "<group>"; };
+		7F17FA7AA19D1DB9FB7AB36F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8B2A291A9EF58C13A4FC19FC /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		938E93C86B76FB67C2E89DC8 /* InputGuardEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputGuardEngine.swift; sourceTree = "<group>"; };
+		9570F86EA5636D948037BA53 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A9D4C2EFA96E74C9947CD36E /* AddRuleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRuleView.swift; sourceTree = "<group>"; };
+		ADFD625769CBAB7CB6A57CFD /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
+		B8842BB02C737319A9D1FBCD /* InputSourceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputSourceManager.swift; sourceTree = "<group>"; };
+		CC4530CEF6F0BB5199A2E1F7 /* GuardSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardSettingsView.swift; sourceTree = "<group>"; };
+		CCEBC4BD2E73E75021872F6F /* InputGuardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputGuardApp.swift; sourceTree = "<group>"; };
+		D4DC3B27C66BC7D45F5A48AB /* AppSwitchMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSwitchMonitor.swift; sourceTree = "<group>"; };
+		DC41AF98C72607617A3A1A38 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		E1F7A6D28A326174B20AF373 /* RuleEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleEngine.swift; sourceTree = "<group>"; };
+		EAEA4F27AD1AB1C6801D5F0E /* IndicatorWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IndicatorWindowController.swift; sourceTree = "<group>"; };
+		EDEC782F2EB12E8F6B90A5D0 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
+		F3DB5552DA223D285813CC30 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		55C15F3FDE50011A9BD5755F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00BBE07D105AE442582FC52D /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		499E60D334AF1B40AC95D100 = {
+			isa = PBXGroup;
+			children = (
+				52324B31F5D2B4DAF500EFA7 /* InputGuard */,
+				746387E9BD8C7D78EC7BD0E4 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		52324B31F5D2B4DAF500EFA7 /* InputGuard */ = {
+			isa = PBXGroup;
+			children = (
+				44CD0B8DF028B73EBE8C5A66 /* Info.plist */,
+				63B71CFF63F4CB7D9C3F4473 /* InputGuard.entitlements */,
+				CCEBC4BD2E73E75021872F6F /* InputGuardApp.swift */,
+				9DD558D05EB6FF2A7869450C /* Managers */,
+				9EB4487328F295E697268A6F /* Models */,
+				7A550B9CD30691A034AE481E /* Resources */,
+				6B0C25AECB84B5CC35B48BA5 /* Utilities */,
+				6C041502C71A36B427067AA0 /* Views */,
+			);
+			path = InputGuard;
+			sourceTree = "<group>";
+		};
+		67D200D7A70CFE8C96ACA545 /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		6B0C25AECB84B5CC35B48BA5 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				F3DB5552DA223D285813CC30 /* Constants.swift */,
+				DC41AF98C72607617A3A1A38 /* Logger.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		6C041502C71A36B427067AA0 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0E035B298D942AB7EDA0C0C4 /* AboutView.swift */,
+				A9D4C2EFA96E74C9947CD36E /* AddRuleView.swift */,
+				ADFD625769CBAB7CB6A57CFD /* GeneralSettingsView.swift */,
+				CC4530CEF6F0BB5199A2E1F7 /* GuardSettingsView.swift */,
+				EAEA4F27AD1AB1C6801D5F0E /* IndicatorWindowController.swift */,
+				307CC191FC4234F1F1406610 /* OnboardingView.swift */,
+				27A882FBAD9878DD1854A534 /* RuleListView.swift */,
+				9570F86EA5636D948037BA53 /* SettingsView.swift */,
+				EDEC782F2EB12E8F6B90A5D0 /* StatusBarController.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		746387E9BD8C7D78EC7BD0E4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5F43BD3A590615E155B259B3 /* InputGuard.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7A550B9CD30691A034AE481E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				7F17FA7AA19D1DB9FB7AB36F /* Assets.xcassets */,
+				46AC55F97DCE7C016302D762 /* Localizable.xcstrings */,
+				67D200D7A70CFE8C96ACA545 /* Sounds */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9DD558D05EB6FF2A7869450C /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				D4DC3B27C66BC7D45F5A48AB /* AppSwitchMonitor.swift */,
+				3D93A67B71A3DD3845622DE7 /* HotkeyManager.swift */,
+				938E93C86B76FB67C2E89DC8 /* InputGuardEngine.swift */,
+				B8842BB02C737319A9D1FBCD /* InputSourceManager.swift */,
+				25EC7F5314D84814EE981C12 /* LaunchAtLoginManager.swift */,
+				8B2A291A9EF58C13A4FC19FC /* NotificationManager.swift */,
+				2B63D07E10667FAF7EBC7A43 /* PermissionManager.swift */,
+				E1F7A6D28A326174B20AF373 /* RuleEngine.swift */,
+				2F8873B06B200CD29C91A165 /* SoundManager.swift */,
+				023036C90787B2C5815597DD /* UpdateManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
+		9EB4487328F295E697268A6F /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				6C4401F6325A2AD7A6D76D1B /* AppRule.swift */,
+				54AD1DAC1FF241ACB5154BD9 /* InputSource.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D2EE42F05F551C62A90A426A /* InputGuard */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5AA237D4C5F91523DF913064 /* Build configuration list for PBXNativeTarget "InputGuard" */;
+			buildPhases = (
+				21F02E6B59158534F31866C1 /* Sources */,
+				11E448F54D7E6B16DCD0DF59 /* Resources */,
+				55C15F3FDE50011A9BD5755F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = InputGuard;
+			packageProductDependencies = (
+				27D2A16E6788DD5C5B139155 /* Sparkle */,
+			);
+			productName = InputGuard;
+			productReference = 5F43BD3A590615E155B259B3 /* InputGuard.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FE2CC02046410BC1C2408C52 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 53A7799E71612C77B63584F0 /* Build configuration list for PBXProject "InputGuard" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hans",
+			);
+			mainGroup = 499E60D334AF1B40AC95D100;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C66C2D53F8BE87F97A4CE7D3 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 746387E9BD8C7D78EC7BD0E4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D2EE42F05F551C62A90A426A /* InputGuard */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		11E448F54D7E6B16DCD0DF59 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E25FD2A28117C01B134E8819 /* Assets.xcassets in Resources */,
+				70786DB9D3FD0E9D853FC9D7 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		21F02E6B59158534F31866C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB6D54D805A5E450E76AEB32 /* AboutView.swift in Sources */,
+				3C27F61C5C7E9346EC71F0E5 /* AddRuleView.swift in Sources */,
+				D88FF9CDB8C5FB9DED0A5D7A /* AppRule.swift in Sources */,
+				680739D92D3D4AB1D639FF97 /* AppSwitchMonitor.swift in Sources */,
+				5772B751267945055A99A778 /* Constants.swift in Sources */,
+				0D94489D2D1853BBE6B76643 /* GeneralSettingsView.swift in Sources */,
+				293949C5336C47E68F2F3019 /* GuardSettingsView.swift in Sources */,
+				3D81D17009A51FC78AB7E809 /* HotkeyManager.swift in Sources */,
+				4245515ADD40C6C2242215AF /* IndicatorWindowController.swift in Sources */,
+				0E7B3F3B61806BA5BE647A07 /* InputGuardApp.swift in Sources */,
+				2EF66D81BCD6954831850A20 /* InputGuardEngine.swift in Sources */,
+				0D71D67104C734E107CA0884 /* InputSource.swift in Sources */,
+				2FBFC1964E6EA436CD7C2FEB /* InputSourceManager.swift in Sources */,
+				9391CC393A31A748A76E13B1 /* LaunchAtLoginManager.swift in Sources */,
+				20F81AF4EB2135CDB15C4780 /* Logger.swift in Sources */,
+				761D882020119233C4F201C5 /* NotificationManager.swift in Sources */,
+				2AD35BBF52A65F65FCD8D5D6 /* OnboardingView.swift in Sources */,
+				B77EC9604CD03CC809BD9290 /* PermissionManager.swift in Sources */,
+				1481AD1EAB26DADC17518C33 /* RuleEngine.swift in Sources */,
+				9D3A6CEC2988C0604AD9A129 /* RuleListView.swift in Sources */,
+				0A586A4B7BA39CD5AE75355A /* SettingsView.swift in Sources */,
+				82E8CD451392DFB154A5B9ED /* SoundManager.swift in Sources */,
+				5F96A8CEF8D842C3555CE127 /* StatusBarController.swift in Sources */,
+				FD004801C27A3649F0F46460 /* UpdateManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2E0FA8091AFD3D71FB1CD2A7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = InputGuard/InputGuard.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InputGuard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_NAME = InputGuard;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		79411D7C22F9A71B4980A73B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = InputGuard/InputGuard.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = InputGuard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_NAME = InputGuard;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		87544E44E417147622E45E35 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.inputguard.InputGuard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		AE18D5CB3D3A97A48BB46AFB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.inputguard.InputGuard;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		53A7799E71612C77B63584F0 /* Build configuration list for PBXProject "InputGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				87544E44E417147622E45E35 /* Debug */,
+				AE18D5CB3D3A97A48BB46AFB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5AA237D4C5F91523DF913064 /* Build configuration list for PBXNativeTarget "InputGuard" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				79411D7C22F9A71B4980A73B /* Debug */,
+				2E0FA8091AFD3D71FB1CD2A7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C66C2D53F8BE87F97A4CE7D3 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		27D2A16E6788DD5C5B139155 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C66C2D53F8BE87F97A4CE7D3 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = FE2CC02046410BC1C2408C52 /* Project object */;
+}
