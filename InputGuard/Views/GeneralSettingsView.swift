@@ -9,7 +9,7 @@ struct GeneralSettingsView: View {
     @EnvironmentObject var launchAtLoginManager: LaunchAtLoginManager
 
     @AppStorage(Constants.indicatorEnabledKey) private var indicatorEnabled = true
-    @AppStorage(Constants.menuBarFlagEnabledKey) private var menuBarFlagEnabled = true
+    @AppStorage(Constants.menuBarFlagEnabledKey) private var menuBarFlagEnabled = false
 
     var body: some View {
         Form {
@@ -47,7 +47,7 @@ struct GeneralSettingsView: View {
                     .foregroundStyle(.secondary)
 
                 Toggle(String(localized: "Menu Bar Flag"), isOn: $menuBarFlagEnabled)
-                Text("Show country flag for current language in menu bar.")
+                Text("Show country flag emoji instead of app icon in the menu bar.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

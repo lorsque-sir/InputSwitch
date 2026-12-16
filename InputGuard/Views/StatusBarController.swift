@@ -11,7 +11,7 @@ class StatusBarController {
     private let permissionManager: PermissionManager
     private let updateManager: UpdateManager
 
-    @AppStorage(Constants.menuBarFlagEnabledKey) private var showFlag: Bool = true
+    @AppStorage(Constants.menuBarFlagEnabledKey) private var showFlag: Bool = false
 
     init(
         inputSourceManager: InputSourceManager,
@@ -64,14 +64,28 @@ class StatusBarController {
             button.imagePosition = .noImage
         } else {
             button.title = ""
-            let config = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
-            if let image = NSImage(systemSymbolName: "keyboard.badge.ellipsis", accessibilityDescription: "InputGuard")?
-                .withSymbolConfiguration(config) {
-                image.isTemplate = true
-                button.image = image
+            if let appIcon = NSApp.applicationIconImage {
+                let size = NSSize(width: 18, height: 18)
+                let resized = NSImage(size: size)
+                resized.lockFocus()
+                appIcon.draw(in: NSRect(origin: .zero, size: size),
+                             from: NSRect(origin: .zero, size: appIcon.size),
+                             operation: .sourceOver,
+                             fraction: 1.0)
+                resized.unlockFocus()
+                resized.isTemplate = false
+                button.image = resized
                 button.imagePosition = .imageOnly
             } else {
-                button.title = "⌨️"
+                let config = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
+                if let image = NSImage(systemSymbolName: "keyboard.badge.ellipsis", accessibilityDescription: "InputGuard")?
+                    .withSymbolConfiguration(config) {
+                    image.isTemplate = true
+                    button.image = image
+                    button.imagePosition = .imageOnly
+                } else {
+                    button.title = "⌨️"
+                }
             }
         }
         buildMenu()
@@ -84,8 +98,9 @@ class StatusBarController {
     private func buildMenu() {
         menu.removeAllItems()
 
+        let currentFlag = flagForInputSource(inputSourceManager.currentInputSourceID)
         let currentItem = NSMenuItem(
-            title: String(localized: "Current: \(inputSourceManager.currentInputSourceName)"),
+            title: "\(currentFlag) \(String(localized: "Current:")) \(inputSourceManager.currentInputSourceName)",
             action: nil,
             keyEquivalent: ""
         )
@@ -181,11 +196,43 @@ class StatusBarController {
     }
 
     @objc private func openSettings() {
+        // LSUIElement 应用需要临时切换为 regular 策略才能显示窗口
+        NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
+
         if #available(macOS 14.0, *) {
             NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
         } else {
             NSApp.sendAction(Selector(("showPreferencesWindow:")), to: nil, from: nil)
+        }
+
+        // 监听设置窗口关闭后恢复为 accessory 策略（隐藏 Dock 图标）
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            self.observeSettingsWindowClose()
+        }
+    }
+
+    private func observeSettingsWindowClose() {
+        guard let settingsWindow = NSApp.windows.first(where: {
+            $0.isVisible && $0.title.contains("Settings") || $0.title.contains("设置") || $0.identifier?.rawValue.contains("settings") == true
+        }) ?? NSApp.windows.first(where: { $0.isVisible && $0 != NSApp.mainWindow }) else {
+            return
+        }
+
+        NotificationCenter.default.addObserver(
+            forName: NSWindow.willCloseNotification,
+            object: settingsWindow,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self else { return }
+            // 检查是否还有其他可见窗口，没有的话恢复 accessory 策略
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                let hasVisibleWindows = NSApp.windows.contains { $0.isVisible && !($0 is NSPanel) }
+                if !hasVisibleWindows {
+                    NSApp.setActivationPolicy(.accessory)
+                }
+            }
+            NotificationCenter.default.removeObserver(self, name: NSWindow.willCloseNotification, object: settingsWindow)
         }
     }
 
