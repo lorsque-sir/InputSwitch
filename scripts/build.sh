@@ -47,7 +47,7 @@ fi
 
 sed -i '' "s|MARKETING_VERSION: .*|MARKETING_VERSION: \"$MARKETING\"|" project.yml
 sed -i '' "s|CURRENT_PROJECT_VERSION: .*|CURRENT_PROJECT_VERSION: \"$NEW_BUILD\"|" project.yml
-echo "版本: $MARKETING ($BUILD) -> $MARKETING ($NEW_BUILD)"
+echo "版本已递增: $MARKETING ($NEW_BUILD)"
 
 echo "[1/4] 生成 Xcode 工程..."
 xcodegen generate >/dev/null
