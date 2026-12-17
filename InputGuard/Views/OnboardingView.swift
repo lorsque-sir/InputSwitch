@@ -69,7 +69,7 @@ struct OnboardingView: View {
             Text("Accessibility Permission")
                 .font(.title2)
                 .fontWeight(.bold)
-            Text("InputGuard needs Accessibility permission to detect app switches and change input sources.")
+            Text(String(localized: "Accessibility Permission Notice"))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

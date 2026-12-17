@@ -25,7 +25,7 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAccessibilityUsageDescription</key>
-	<string>InputGuard needs Accessibility permission to detect which application you're using and automatically switch your input source (keyboard layout).</string>
+	<string>InputGuard uses Accessibility only to register the global shortcut (Command-Option-P) and switch input sources. It does not read your screen or keystrokes, and no data leaves your Mac.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>SUFeedURL</key>

@@ -316,6 +316,16 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "辅助功能权限" } }
       }
     },
+    "Accessibility Permission Notice" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "InputGuard 仅用此权限注册全局快捷键（⌘⌥P）和切换输入法；不会读取你的屏幕或键盘输入，也不会上传任何数据。" } }
+      }
+    },
+    "Accessibility Usage Detail" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "用途：全局快捷键 ⌘⌥P（系统级监听）和切换输入法（TISSelectInputSource）。检测当前应用走系统通知，无需此权限。" } }
+      }
+    },
     "Grant Accessibility Permission" : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "授予辅助功能权限" } }

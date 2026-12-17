@@ -60,6 +60,9 @@ struct GeneralSettingsView: View {
             }
 
             Section(String(localized: "Accessibility")) {
+                Text(String(localized: "Accessibility Usage Detail"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 HStack {
                     Image(systemName: permissionManager.isAccessibilityGranted ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                         .foregroundStyle(permissionManager.isAccessibilityGranted ? .green : .orange)
