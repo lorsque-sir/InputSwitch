@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>InputGuard Changelog</title>
+    <link>https://github.com/lorsque-sir/InputSwitch</link>
+    <description>Most recent changes with links to updates.</description>
+    <language>zh-Hans</language>
+    <!-- 当前暂无已签名发布包，因此不包含任何 item。
+         发布更新时：1) 生成 EdDSA 密钥对并把公钥写入 Info.plist 的 SUPublicEDKey；
+         2) 用 generate_appcast 生成带 signature 的条目；3) 将 zip 放到可公开下载的位置。 -->
+  </channel>
+</rss>

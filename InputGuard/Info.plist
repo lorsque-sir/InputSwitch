@@ -29,7 +29,7 @@
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>SUFeedURL</key>
-	<string>https://inputguard.app/updates/appcast.xml</string>
+	<string>https://raw.githubusercontent.com/lorsque-sir/InputSwitch/main/appcast.xml</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 </dict>

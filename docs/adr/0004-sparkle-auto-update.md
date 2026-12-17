@@ -21,6 +21,7 @@
 
 ## 后果
 
-- 需要搭建 appcast.xml 托管服务
-- 需要生成 EdDSA 密钥对用于签名
+- appcast.xml 托管在 GitHub 仓库根目录，通过 raw.githubusercontent.com 提供（公开仓库可直接访问）
+- 当前 appcast 为空列表，"检查更新"会返回"已是最新"；发布真实更新前需要生成 EdDSA 密钥对，把公钥写入 Info.plist 的 SUPublicEDKey，并用 generate_appcast 生成带签名的 item
+- `inputguard.app` 域名已被无关产品占用，不能再作为更新源
 - 应用体积增加约 2MB（Sparkle.framework）
