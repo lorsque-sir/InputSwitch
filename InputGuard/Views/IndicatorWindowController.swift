@@ -20,8 +20,6 @@ class IndicatorWindowController {
     }
 
     func show(inputSourceName: String) {
-        guard isEnabled else { return }
-
         hideTimer?.invalidate()
 
         if window == nil {

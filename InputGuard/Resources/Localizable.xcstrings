@@ -418,6 +418,16 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法切换时短暂显示浮动指示器。" } }
       }
     },
+    "Show on App Switch" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换应用时显示" } }
+      }
+    },
+    "Show the current input source indicator every time you switch apps." : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "每次切换应用时短暂显示当前输入法。" } }
+      }
+    },
     "Show a system notification when input source switches." : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法切换时显示系统通知。" } }

@@ -7,6 +7,7 @@ enum Constants {
     static let soundEnabledKey = "InputGuard_SoundEnabled"
     static let notificationEnabledKey = "InputGuard_NotificationEnabled"
     static let indicatorEnabledKey = "InputGuard_IndicatorEnabled"
+    static let indicatorOnAppSwitchEnabledKey = "InputGuard_IndicatorOnAppSwitchEnabled"
     static let menuBarFlagEnabledKey = "InputGuard_MenuBarFlagEnabled"
     static let hasCompletedOnboardingKey = "InputGuard_HasCompletedOnboarding"
     static let hasLoadedDefaultRulesKey = "InputGuard_HasLoadedDefaultRules"

@@ -162,6 +162,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     self.guardEngine.setExpectedInputSource(fallbackID)
                 }
             }
+
+            // 每次切换应用都显示当前输入法（设置中可关闭）
+            if UserDefaults.standard.object(forKey: Constants.indicatorOnAppSwitchEnabledKey) as? Bool ?? true {
+                self.indicatorController?.show(inputSourceName: self.inputSourceManager.currentInputSourceName)
+            }
         }
     }
 

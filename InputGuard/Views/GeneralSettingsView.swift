@@ -9,6 +9,7 @@ struct GeneralSettingsView: View {
     @EnvironmentObject var launchAtLoginManager: LaunchAtLoginManager
 
     @AppStorage(Constants.indicatorEnabledKey) private var indicatorEnabled = true
+    @AppStorage(Constants.indicatorOnAppSwitchEnabledKey) private var indicatorOnAppSwitchEnabled = true
     @AppStorage(Constants.menuBarFlagEnabledKey) private var menuBarFlagEnabled = false
 
     var body: some View {
@@ -43,6 +44,11 @@ struct GeneralSettingsView: View {
 
                 Toggle(String(localized: "Visual Indicator"), isOn: $indicatorEnabled)
                 Text("Show a floating indicator briefly when input source changes.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                Toggle(String(localized: "Show on App Switch"), isOn: $indicatorOnAppSwitchEnabled)
+                Text("Show the current input source indicator every time you switch apps.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
