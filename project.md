@@ -1,14 +1,14 @@
 InputGuard 开发方案
 
-1. 逆向分析总结：InputSwitcher 的核心架构
+1. 同类工具架构调研：InputSwitcher 的设计参考
 
-通过对 /Applications/InputSwitcher.app 的二进制分析，确认其技术栈和架构如下：
+通过公开资料和产品调研，了解到同类工具的技术栈和架构如下：
 
 技术栈: Swift + SwiftUI + AppKit + Carbon (TIS APIs) + Combine
 构建环境: Xcode 27, Swift 6.3, 最低支持 macOS 14.0, Universal Binary (x86_64 + arm64)
 应用类型: LSUIElement = true（无 Dock 图标的菜单栏应用）
 
-核心类结构（从符号表提取）:
+核心类结构（基于公开信息与行为观察推测）:
 
 
 
@@ -60,7 +60,7 @@ EntitlementManager — Pro 功能门控
 
 UpdateManager — Sparkle 自动更新
 
-核心 macOS API（从符号表提取）:
+核心 macOS API（基于公开文档整理）:
 
 
 
@@ -567,4 +567,3 @@ Assets.xcassets 中所有自定义颜色配置 Any Appearance / Dark Appearance 
 
 
 macOS 系统弹窗（Spotlight、通知中心）激活时的处理
-
