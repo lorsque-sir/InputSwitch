@@ -16,6 +16,37 @@ CONFIG=Release
 DEPLOY_DIR=/Applications
 DO_DEPLOY=1
 NEW_MARKETING=
+DERIVED_DATA="$ROOT/build/.derived-data"
+LSREG="/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister"
+
+# 注销 bundle 及其内部嵌套的 .app（如 Sparkle 的 Updater.app）的 Launch Services 注册
+unregister_bundle() {
+  local app="$1" nested
+  [ -d "$app" ] || return 0
+  while IFS= read -r nested; do
+    [ -z "$nested" ] && continue
+    [ -x "$LSREG" ] && "$LSREG" -u "$nested" >/dev/null 2>&1 || true
+  done < <(find "$app" -name '*.app' -type d 2>/dev/null)
+  [ -x "$LSREG" ] && "$LSREG" -u "$app" >/dev/null 2>&1 || true
+}
+
+# 清理构建遗留的 .app 副本，避免 Launch Services 把每个路径当成独立应用
+cleanup_stale_copies() {
+  local p
+  for p in "$ROOT/build/$SCHEME.app" "$ROOT/build/Build"; do
+    if [ -d "$p" ]; then
+      unregister_bundle "$p"
+      rm -rf "$p"
+      echo "  已清理: $p"
+    fi
+  done
+  while IFS= read -r p; do
+    [ -z "$p" ] && continue
+    unregister_bundle "$p"
+    rm -rf "$p"
+    echo "  已清理: $p"
+  done < <(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/Build/Products/*/$SCHEME.app" -type d 2>/dev/null)
+}
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -49,23 +80,24 @@ sed -i '' "s|MARKETING_VERSION: .*|MARKETING_VERSION: \"$MARKETING\"|" project.y
 sed -i '' "s|CURRENT_PROJECT_VERSION: .*|CURRENT_PROJECT_VERSION: \"$NEW_BUILD\"|" project.yml
 echo "版本已递增: $MARKETING ($NEW_BUILD)"
 
-echo "[1/4] 生成 Xcode 工程..."
+echo "[1/5] 生成 Xcode 工程..."
 xcodegen generate >/dev/null
 
-echo "[2/4] Release 构建..."
-xcodebuild -project InputGuard.xcodeproj -scheme "$SCHEME" -configuration "$CONFIG" -quiet build
+echo "[2/5] Release 构建..."
+xcodebuild -project InputGuard.xcodeproj -scheme "$SCHEME" -configuration "$CONFIG" \
+  -derivedDataPath "$DERIVED_DATA" -quiet build
 
-APP="$(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/Build/Products/$CONFIG/$SCHEME.app" -type d 2>/dev/null | head -1)"
-[ -n "$APP" ] && [ -d "$APP" ] || { echo "找不到构建产物" >&2; exit 1; }
+APP="$DERIVED_DATA/Build/Products/$CONFIG/$SCHEME.app"
+[ -d "$APP" ] || { echo "找不到构建产物: $APP" >&2; exit 1; }
 
-echo "[3/4] 打包 zip..."
+echo "[3/5] 打包 zip..."
 mkdir -p build
 ZIP="build/InputGuard-$MARKETING-$NEW_BUILD.zip"
 rm -f "$ZIP"
 ditto -c -k --sequesterRsrc --keepParent "$APP" "$ZIP"
 
 if [ "$DO_DEPLOY" = 1 ]; then
-  echo "[4/4] 部署到 $DEPLOY_DIR/$SCHEME.app ..."
+  echo "[4/5] 部署到 $DEPLOY_DIR/$SCHEME.app ..."
   APP_BIN="$DEPLOY_DIR/$SCHEME.app/Contents/MacOS/$SCHEME"
   if pgrep -f "$APP_BIN" >/dev/null 2>&1; then
     echo "检测到 $SCHEME 正在运行，尝试优雅退出..."
@@ -84,8 +116,13 @@ if [ "$DO_DEPLOY" = 1 ]; then
   cp -R "$APP" "$DEPLOY_DIR/$SCHEME.app"
   echo "已部署: $DEPLOY_DIR/$SCHEME.app"
 else
-  echo "[4/4] 跳过部署 (--no-deploy)"
+  echo "[4/5] 跳过部署 (--no-deploy)"
 fi
+
+echo "[5/5] 清理构建中间副本..."
+unregister_bundle "$APP"
+cleanup_stale_copies
+rm -rf "$DERIVED_DATA"
 
 echo ""
 echo "完成: 版本 $MARKETING ($NEW_BUILD)"
