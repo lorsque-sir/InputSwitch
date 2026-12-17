@@ -1,8 +1,8 @@
 #!/bin/bash
 # InputGuard 打包部署脚本
-# 每次运行自动递增 build 号（CURRENT_PROJECT_VERSION）；Marketing 版本需通过 --marketing 指定才变更。
+# 每次运行自动递增 Marketing 的 patch 版本（如 1.0.0→1.0.1）与 build 号；--marketing 可显式指定版本。
 # 用法:
-#   ./scripts/build.sh                          递增 build 号、构建、打包、部署到 /Applications
+#   ./scripts/build.sh                          marketing patch +1、build+1、构建、打包、部署到 /Applications
 #   ./scripts/build.sh --marketing 1.1.0        同时设置 Marketing 版本
 #   ./scripts/build.sh --no-deploy              只构建打包，不部署
 #   ./scripts/build.sh --deploy-dir /some/path  自定义部署目录
@@ -36,7 +36,14 @@ BUILD="$(grep CURRENT_PROJECT_VERSION project.yml | head -1 | cut -d '"' -f 2)"
 [ -n "$MARKETING" ] && [ -n "$BUILD" ] || { echo "读取版本号失败" >&2; exit 1; }
 
 NEW_BUILD=$((BUILD + 1))
-[ -n "$NEW_MARKETING" ] && MARKETING="$NEW_MARKETING"
+if [ -n "$NEW_MARKETING" ]; then
+  MARKETING="$NEW_MARKETING"
+else
+  # 默认自动递增 patch：major.minor.patch -> major.minor.(patch+1)
+  IFS='.' read -r MAJ MIN PAT <<< "$MARKETING"
+  PAT="${PAT:-0}"
+  MARKETING="$MAJ.$MIN.$((PAT + 1))"
+fi
 
 sed -i '' "s|MARKETING_VERSION: .*|MARKETING_VERSION: \"$MARKETING\"|" project.yml
 sed -i '' "s|CURRENT_PROJECT_VERSION: .*|CURRENT_PROJECT_VERSION: \"$NEW_BUILD\"|" project.yml
