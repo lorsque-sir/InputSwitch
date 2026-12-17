@@ -25,6 +25,12 @@ struct AboutView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
 
+            Text(String(localized: "Independent Implementation Notice"))
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal)
+
             Divider()
                 .padding(.horizontal, 40)
 
@@ -43,7 +49,7 @@ struct AboutView: View {
 
             Spacer()
 
-            Text("© 2026 InputGuard. All rights reserved.")
+            Text("© 2026 InputGuard. Licensed under MIT.")
                 .font(.caption)
                 .foregroundStyle(.tertiary)
         }

@@ -27,9 +27,9 @@ class InputSourceManager: ObservableObject {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            // 延迟短暂时间确保系统输入法状态完全更新
-            // 第三方输入法（如微信输入法）切换时可能存在时序差异
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) {
+            // 延迟确保系统输入法状态完全更新
+            // 第三方输入法（如微信输入法）切换时存在明显时序差异，0.05s 偏短
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                 guard let self else { return }
                 let oldID = self.currentInputSourceID
                 self.refreshCurrentSource()
@@ -97,24 +97,18 @@ class InputSourceManager: ObservableObject {
     }
 
     func refreshCurrentSource() {
-        guard let source = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue() else {
+        // 优先依据 kTISPropertyInputSourceIsSelected 判断真正激活的输入法。
+        // 对 LSUIElement 后台应用，TISCopyCurrentKeyboardInputSource 可能返回
+        // 底层键盘布局（如 ABC）而非用户正在使用的第三方输入法。
+        // Apple 文档：键盘类别中恰好有一个输入的 isSelected 为 true。
+        if let selectedIM = findSelectedInputMethod() {
+            updateCurrentFromTIS(selectedIM)
             return
         }
 
-        // 检查 TISCopyCurrentKeyboardInputSource 返回的类型
-        // 如果是纯键盘布局（kTISTypeKeyboardLayout），可能存在第三方输入法已激活
-        // 但 API 返回了底层键盘布局的情况（macOS 已知行为）
-        if let typeRaw = TISGetInputSourceProperty(source, kTISPropertyInputSourceType) {
-            let sourceType = Unmanaged<CFString>.fromOpaque(typeRaw).takeUnretainedValue() as String
-            if sourceType == (kTISTypeKeyboardLayout as String) {
-                // 当前返回的是纯键盘布局，检查是否有被选中的输入法
-                if let selectedIM = findSelectedInputMethod() {
-                    updateCurrentFromTIS(selectedIM)
-                    return
-                }
-            }
+        guard let source = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue() else {
+            return
         }
-
         updateCurrentFromTIS(source)
     }
 

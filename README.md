@@ -129,7 +129,7 @@ xcodebuild -exportArchive \
 
 ## 参考
 
-功能设计参考了同类工具 [InputSwitcher](https://inputswitcher.com/) 的公开产品特性。InputGuard 的差异化在于增加了防重置守护引擎和智能默认规则。
+功能设计参考了同类工具 [InputSwitcher](https://inputswitcher.com/) 的公开产品特性。InputGuard 是完全独立实现的开源项目，与 InputSwitcher 无任何关联，其差异化在于增加了防重置守护引擎和智能默认规则。
 
 ## License
 

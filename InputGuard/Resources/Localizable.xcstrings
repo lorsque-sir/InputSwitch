@@ -186,6 +186,11 @@
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "辅助功能" } }
       }
     },
+    "Independent Implementation Notice" : {
+      "localizations" : {
+        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本项目为独立实现，与 InputSwitcher 无任何关联。" } }
+      }
+    },
     "Accessibility: Granted" : {
       "localizations" : {
         "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "辅助功能：已授权" } }

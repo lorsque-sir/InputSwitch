@@ -96,6 +96,8 @@ class StatusBarController {
     }
 
     private func buildMenu() {
+        // 构建菜单时主动刷新，避免缓存到过期的输入法（如误显示 ABC）
+        inputSourceManager.refreshCurrentSource()
         menu.removeAllItems()
 
         let currentFlag = flagForInputSource(inputSourceManager.currentInputSourceID)
