@@ -1,12 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
-  <channel>
-    <title>InputGuard Changelog</title>
-    <link>https://github.com/lorsque-sir/InputSwitch</link>
-    <description>Most recent changes with links to updates.</description>
-    <language>zh-Hans</language>
-    <!-- 当前暂无已签名发布包，因此不包含任何 item。
-         发布更新时：1) 生成 EdDSA 密钥对并把公钥写入 Info.plist 的 SUPublicEDKey；
-         2) 用 generate_appcast 生成带 signature 的条目；3) 将 zip 放到可公开下载的位置。 -->
-  </channel>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+    <channel>
+        <title>InputGuard Changelog</title>
+        <link>https://github.com/lorsque-sir/InputSwitch</link>
+        <description>Most recent changes with links to updates.</description>
+        <language>zh-Hans</language>
+        <item>
+            <title>1.0.10</title>
+            <pubDate>Thu, 17 Dec 2026 20:29:08 +0800</pubDate>
+            <link>https://github.com/lorsque-sir/InputSwitch</link>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>1.0.10</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[修复规则编辑保存无效（编辑现在正确更新而非被忽略）；
+默认规则不再硬编码 ABC，改为跟随当前选中的输入法（微信输入法），已指向旧默认的规则会逐条迁移。]]></description>
+            <enclosure url="https://github.com/lorsque-sir/InputSwitch/releases/download/v1.0.10/InputGuard-1.0.10-13.zip" length="1368176" type="application/octet-stream" sparkle:edSignature="NJ5i3TyAsCca7AozyKJwTtl+G7iClAxzttZMrmKBYfRv4lYAAwWbPK0OSF/SCa3Wn+d5+z2hw913XO7gkN1XDQ=="/>
+        </item>
+    </channel>
 </rss>

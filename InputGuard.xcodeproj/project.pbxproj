@@ -30,20 +30,34 @@
 		82E8CD451392DFB154A5B9ED /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F8873B06B200CD29C91A165 /* SoundManager.swift */; };
 		9391CC393A31A748A76E13B1 /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25EC7F5314D84814EE981C12 /* LaunchAtLoginManager.swift */; };
 		9D3A6CEC2988C0604AD9A129 /* RuleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A882FBAD9878DD1854A534 /* RuleListView.swift */; };
+		A1B187A35B1C71F4B9373BFC /* RuleEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDF4A839A809B7B46119D01A /* RuleEngineTests.swift */; };
 		AB6D54D805A5E450E76AEB32 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E035B298D942AB7EDA0C0C4 /* AboutView.swift */; };
 		B77EC9604CD03CC809BD9290 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B63D07E10667FAF7EBC7A43 /* PermissionManager.swift */; };
 		D88FF9CDB8C5FB9DED0A5D7A /* AppRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4401F6325A2AD7A6D76D1B /* AppRule.swift */; };
 		E25FD2A28117C01B134E8819 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7F17FA7AA19D1DB9FB7AB36F /* Assets.xcassets */; };
+		ED41668E0D8DD2619A8C7AE3 /* InputGuardEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B320C26514A5C1317853EE0 /* InputGuardEngineTests.swift */; };
 		FD004801C27A3649F0F46460 /* UpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023036C90787B2C5815597DD /* UpdateManager.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		022849F944C9CD94F7A7DBFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FE2CC02046410BC1C2408C52 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D2EE42F05F551C62A90A426A;
+			remoteInfo = InputGuard;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		023036C90787B2C5815597DD /* UpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateManager.swift; sourceTree = "<group>"; };
+		0B320C26514A5C1317853EE0 /* InputGuardEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputGuardEngineTests.swift; sourceTree = "<group>"; };
 		0E035B298D942AB7EDA0C0C4 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		16AD7AEBC708C17B7E6F4BDB /* DefaultRulesProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultRulesProvider.swift; sourceTree = "<group>"; };
 		25EC7F5314D84814EE981C12 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
 		27A882FBAD9878DD1854A534 /* RuleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleListView.swift; sourceTree = "<group>"; };
 		2B63D07E10667FAF7EBC7A43 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
+		2E886E80BA9E6CFBF5456D14 /* InputGuardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InputGuardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2F8873B06B200CD29C91A165 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		307CC191FC4234F1F1406610 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		3D93A67B71A3DD3845622DE7 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
@@ -62,6 +76,7 @@
 		B8842BB02C737319A9D1FBCD /* InputSourceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputSourceManager.swift; sourceTree = "<group>"; };
 		CC4530CEF6F0BB5199A2E1F7 /* GuardSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuardSettingsView.swift; sourceTree = "<group>"; };
 		CCEBC4BD2E73E75021872F6F /* InputGuardApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InputGuardApp.swift; sourceTree = "<group>"; };
+		CDF4A839A809B7B46119D01A /* RuleEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleEngineTests.swift; sourceTree = "<group>"; };
 		D4DC3B27C66BC7D45F5A48AB /* AppSwitchMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSwitchMonitor.swift; sourceTree = "<group>"; };
 		DC41AF98C72607617A3A1A38 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		E1F7A6D28A326174B20AF373 /* RuleEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleEngine.swift; sourceTree = "<group>"; };
@@ -86,6 +101,7 @@
 			isa = PBXGroup;
 			children = (
 				52324B31F5D2B4DAF500EFA7 /* InputGuard */,
+				F56D45FE196CC98BC877E107 /* InputGuardTests */,
 				746387E9BD8C7D78EC7BD0E4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -141,6 +157,7 @@
 			isa = PBXGroup;
 			children = (
 				5F43BD3A590615E155B259B3 /* InputGuard.app */,
+				2E886E80BA9E6CFBF5456D14 /* InputGuardTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -182,9 +199,36 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		F56D45FE196CC98BC877E107 /* InputGuardTests */ = {
+			isa = PBXGroup;
+			children = (
+				0B320C26514A5C1317853EE0 /* InputGuardEngineTests.swift */,
+				CDF4A839A809B7B46119D01A /* RuleEngineTests.swift */,
+			);
+			path = InputGuardTests;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		694508E6AA3F8A5C1EC2600E /* InputGuardTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FF8CC384A133195FB1DDEF3 /* Build configuration list for PBXNativeTarget "InputGuardTests" */;
+			buildPhases = (
+				AA3F207C7CA707401D0F0C95 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9D47407A603358623F5CBDB6 /* PBXTargetDependency */,
+			);
+			name = InputGuardTests;
+			packageProductDependencies = (
+			);
+			productName = InputGuardTests;
+			productReference = 2E886E80BA9E6CFBF5456D14 /* InputGuardTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		D2EE42F05F551C62A90A426A /* InputGuard */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 5AA237D4C5F91523DF913064 /* Build configuration list for PBXNativeTarget "InputGuard" */;
@@ -235,6 +279,7 @@
 			projectRoot = "";
 			targets = (
 				D2EE42F05F551C62A90A426A /* InputGuard */,
+				694508E6AA3F8A5C1EC2600E /* InputGuardTests */,
 			);
 		};
 /* End PBXProject section */
@@ -284,7 +329,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA3F207C7CA707401D0F0C95 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED41668E0D8DD2619A8C7AE3 /* InputGuardEngineTests.swift in Sources */,
+				A1B187A35B1C71F4B9373BFC /* RuleEngineTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9D47407A603358623F5CBDB6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D2EE42F05F551C62A90A426A /* InputGuard */;
+			targetProxy = 022849F944C9CD94F7A7DBFC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2E0FA8091AFD3D71FB1CD2A7 /* Release */ = {
@@ -293,14 +355,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = InputGuard/InputGuard.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 13;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = InputGuard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.0.10;
 				PRODUCT_NAME = InputGuard;
 				SDKROOT = macosx;
 			};
@@ -312,14 +374,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = InputGuard/InputGuard.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 13;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = InputGuard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.4;
+				MARKETING_VERSION = 1.0.10;
 				PRODUCT_NAME = InputGuard;
 				SDKROOT = macosx;
 			};
@@ -390,6 +452,38 @@
 			};
 			name = Debug;
 		};
+		8EBCF0754745BC8BB2DB3C0E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.inputguard.InputGuardTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InputGuard.app/Contents/MacOS/InputGuard";
+			};
+			name = Release;
+		};
+		9A125425DDDCB668F94250E9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.inputguard.InputGuardTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/InputGuard.app/Contents/MacOS/InputGuard";
+			};
+			name = Debug;
+		};
 		AE18D5CB3D3A97A48BB46AFB /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -451,6 +545,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		3FF8CC384A133195FB1DDEF3 /* Build configuration list for PBXNativeTarget "InputGuardTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A125425DDDCB668F94250E9 /* Debug */,
+				8EBCF0754745BC8BB2DB3C0E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		53A7799E71612C77B63584F0 /* Build configuration list for PBXProject "InputGuard" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

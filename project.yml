@@ -7,6 +7,16 @@ options:
   createIntermediateGroups: true
   generateEmptyDirectories: true
 
+schemes:
+  InputGuard:
+    build:
+      targets:
+        InputGuard: all
+        InputGuardTests: [build, test]
+    test:
+      targets:
+        - InputGuardTests
+
 packages:
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
@@ -30,8 +40,8 @@ targets:
         INFOPLIST_FILE: InputGuard/Info.plist
         CODE_SIGN_ENTITLEMENTS: InputGuard/InputGuard.entitlements
         PRODUCT_NAME: InputGuard
-        MARKETING_VERSION: "1.0.4"
-        CURRENT_PROJECT_VERSION: "7"
+        MARKETING_VERSION: "1.0.10"
+        CURRENT_PROJECT_VERSION: "13"
         GENERATE_INFOPLIST_FILE: false
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         COMBINE_HIDPI_IMAGES: true
@@ -39,3 +49,13 @@ targets:
       - package: Sparkle
     entitlements:
       path: InputGuard/InputGuard.entitlements
+  InputGuardTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: InputGuardTests
+    dependencies:
+      - target: InputGuard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.inputguard.InputGuardTests
