@@ -9,14 +9,14 @@ class Logger {
     private init() {}
 
     func log(_ message: String) {
-        osLog.info("\(message, privacy: .public)")
+        osLog.info("\(message, privacy: .private)")
         #if DEBUG
         print("[InputGuard] \(message)")
         #endif
     }
 
     func error(_ message: String) {
-        osLog.error("\(message, privacy: .public)")
+        osLog.error("\(message, privacy: .private)")
         #if DEBUG
         print("[InputGuard ERROR] \(message)")
         #endif

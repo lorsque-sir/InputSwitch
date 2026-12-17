@@ -13,9 +13,9 @@ struct GuardSettingsView: View {
                             .font(.title)
                             .foregroundStyle(Color.accentColor)
                         VStack(alignment: .leading) {
-                            Text("Input Guard")
+                            Text(String(localized: "Input Guard"))
                                 .font(.headline)
-                            Text("Prevents macOS from silently resetting your input source.")
+                            Text(String(localized: "Prevents macOS from silently resetting your input source."))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -25,7 +25,7 @@ struct GuardSettingsView: View {
 
             Section(String(localized: "Guard Mode")) {
                 Toggle(String(localized: "Enable Guard"), isOn: $guardEngine.isGuardEnabled)
-                Text("When enabled, InputGuard will automatically restore your input source if macOS resets it unexpectedly.")
+                Text(String(localized: "When enabled, InputGuard will automatically restore your input source if macOS resets it unexpectedly."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -35,7 +35,7 @@ struct GuardSettingsView: View {
                     get: { guardEngine.isLocked },
                     set: { _ in guardEngine.toggleLock() }
                 ))
-                Text("When locked, your current input source will be maintained regardless of app switching rules.")
+                Text(String(localized: "When locked, your current input source will be maintained regardless of app switching rules."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
@@ -43,7 +43,7 @@ struct GuardSettingsView: View {
                     HStack {
                         Image(systemName: "lock.fill")
                             .foregroundStyle(.orange)
-                        Text("Locked to: \(inputSourceManager.currentInputSourceName)")
+                        Text("\(String(localized: "Locked to:")) \(inputSourceManager.currentInputSourceName)")
                             .font(.body)
                     }
                 }
@@ -60,7 +60,7 @@ struct GuardSettingsView: View {
                         .cornerRadius(6)
                         .font(.system(.body, design: .monospaced))
                 }
-                Text("Press ⌘⌥P to quickly pause/resume auto-switching.")
+                Text(String(localized: "Press ⌘⌥P to quickly pause/resume auto-switching."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -37,6 +37,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppDelegate.shared = self
+        // 默认规则跟随用户当前选中的输入法（如微信输入法），而非硬编码 ABC
+        ruleEngine.configureDefaultInputSource(
+            id: inputSourceManager.currentInputSourceID,
+            name: inputSourceManager.currentInputSourceName
+        )
         ruleEngine.loadRules()
         inputSourceManager.startObserving()
 
@@ -59,6 +64,17 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         appSwitchMonitor.startMonitoring()
+    }
+
+    /// 应用重新激活时刷新辅助功能授权状态：
+    /// 用户可能在系统设置中直接授权后切回应用，此时设置页需要立即反映最新状态
+    func applicationDidBecomeActive(_ notification: Notification) {
+        permissionManager.checkAccessibility()
+        if permissionManager.isAccessibilityGranted {
+            permissionManager.stopPolling()
+        } else {
+            permissionManager.startPolling()
+        }
     }
 
     /// 用户点击 Dock 图标时打开设置窗口
@@ -165,7 +181,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
             // 每次切换应用都显示当前输入法（设置中可关闭）
             if UserDefaults.standard.object(forKey: Constants.indicatorOnAppSwitchEnabledKey) as? Bool ?? true {
-                self.indicatorController?.show(inputSourceName: self.inputSourceManager.currentInputSourceName)
+                // 应用刚激活时焦点元素可能尚未就绪，稍作延迟再读取 AX 输入框位置
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+                    guard let self else { return }
+                    self.indicatorController?.show(inputSourceName: self.inputSourceManager.currentInputSourceName)
+                }
             }
         }
     }
@@ -180,10 +200,19 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 app: "Guard"
             )
         }
+        guardEngine.onLockBlocked = { [weak self] restoredID in
+            guard let self else { return }
+            self.notificationManager.sendLockBlockedNotification(
+                restoredTo: self.inputSourceManager.inputSourceName(for: restoredID) ?? restoredID
+            )
+        }
         guardEngine.startGuarding()
     }
 
     private func setupHotkey() {
+        hotkeyManager.onUserActivity = { [weak self] in
+            self?.guardEngine.noteUserActivity()
+        }
         hotkeyManager.onToggleGuard = { [weak self] in
             self?.guardEngine.toggleGuard()
             self?.statusBarController?.refreshMenu()

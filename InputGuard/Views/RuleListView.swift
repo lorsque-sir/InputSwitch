@@ -11,7 +11,7 @@ struct RuleListView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("Rule Management")
+                Text(String(localized: "Rule Management"))
                     .font(.headline)
                 Spacer()
                 Button {
@@ -27,10 +27,10 @@ struct RuleListView: View {
                     Image(systemName: "keyboard.badge.ellipsis")
                         .font(.system(size: 48))
                         .foregroundStyle(.secondary)
-                    Text("No Rules Yet")
+                    Text(String(localized: "No Rules Yet"))
                         .font(.title3)
                         .foregroundStyle(.secondary)
-                    Text("Add a rule to automatically switch input sources when an app is active.")
+                    Text(String(localized: "Add a rule to automatically switch input sources when an app is active."))
                         .font(.body)
                         .foregroundStyle(.tertiary)
                         .multilineTextAlignment(.center)
@@ -90,7 +90,7 @@ struct RuleListView: View {
                 }
                 Button(String(localized: "Cancel"), role: .cancel) {}
             } message: {
-                Text("This will replace all current rules with defaults based on your installed apps.")
+                Text(String(localized: "This will replace all current rules with defaults based on your installed apps."))
             }
         }
         .padding()

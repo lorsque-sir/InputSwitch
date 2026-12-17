@@ -31,6 +31,11 @@ struct OnboardingView: View {
                     .buttonStyle(.borderedProminent)
                 } else {
                     Button(String(localized: "Get Started")) {
+                        // 未授予辅助功能权限时不能完成引导，跳回权限页
+                        guard permissionManager.isAccessibilityGranted else {
+                            withAnimation { currentPage = 1 }
+                            return
+                        }
                         UserDefaults.standard.set(true, forKey: Constants.hasCompletedOnboardingKey)
                         isPresented = false
                     }
@@ -48,10 +53,10 @@ struct OnboardingView: View {
             Image(systemName: "keyboard.badge.ellipsis")
                 .font(.system(size: 64))
                 .foregroundStyle(Color.accentColor)
-            Text("Welcome to InputGuard")
+            Text(String(localized: "Welcome to InputGuard"))
                 .font(.title)
                 .fontWeight(.bold)
-            Text("Automatically switch and protect your input sources on macOS.")
+            Text(String(localized: "Automatically switch and protect your input sources on macOS."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -66,7 +71,7 @@ struct OnboardingView: View {
             Image(systemName: permissionManager.isAccessibilityGranted ? "checkmark.shield.fill" : "shield.exclamationmark")
                 .font(.system(size: 48))
                 .foregroundStyle(permissionManager.isAccessibilityGranted ? .green : .orange)
-            Text("Accessibility Permission")
+            Text(String(localized: "Accessibility Permission"))
                 .font(.title2)
                 .fontWeight(.bold)
             Text(String(localized: "Accessibility Permission Notice"))
@@ -101,10 +106,10 @@ struct OnboardingView: View {
             Image(systemName: "shield.checkered")
                 .font(.system(size: 48))
                 .foregroundStyle(Color.accentColor)
-            Text("Input Source Guard")
+            Text(String(localized: "Input Source Guard"))
                 .font(.title2)
                 .fontWeight(.bold)
-            Text("InputGuard monitors your input source in real-time. If macOS silently resets it, InputGuard restores it automatically.")
+            Text(String(localized: "InputGuard monitors your input source in real-time. If macOS silently resets it, InputGuard restores it automatically."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -127,10 +132,10 @@ struct OnboardingView: View {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 64))
                 .foregroundStyle(.green)
-            Text("You're All Set!")
+            Text(String(localized: "You're All Set!"))
                 .font(.title)
                 .fontWeight(.bold)
-            Text("Open Settings from the menu bar to add your first rule. InputGuard will start guarding your input source immediately.")
+            Text(String(localized: "Open Settings from the menu bar to add your first rule. InputGuard will start guarding your input source immediately."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

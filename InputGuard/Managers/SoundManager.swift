@@ -6,6 +6,7 @@ class SoundManager: ObservableObject {
     @Published var isEnabled: Bool {
         didSet { UserDefaults.standard.set(isEnabled, forKey: Constants.soundEnabledKey) }
     }
+    private var cachedSwitchSound: NSSound?
 
     init() {
         isEnabled = UserDefaults.standard.object(forKey: Constants.soundEnabledKey) as? Bool ?? true
@@ -14,7 +15,11 @@ class SoundManager: ObservableObject {
     func playSwitch() {
         guard isEnabled else { return }
 
-        if let sound = NSSound(named: .init("Tink")) {
+        if cachedSwitchSound == nil {
+            cachedSwitchSound = NSSound(named: .init("Tink"))
+            cachedSwitchSound?.volume = 0.3
+        }
+        if let sound = cachedSwitchSound {
             sound.volume = 0.3
             sound.play()
         } else {

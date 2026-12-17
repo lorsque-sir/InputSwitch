@@ -11,7 +11,11 @@ class StatusBarController {
     private let permissionManager: PermissionManager
     private let updateManager: UpdateManager
 
-    @AppStorage(Constants.menuBarFlagEnabledKey) private var showFlag: Bool = false
+    @AppStorage(Constants.menuBarFlagEnabledKey) private var showFlag: Bool = false {
+        didSet { updateIcon() }
+    }
+    /// 菜单中展示的应用图标只需缩放一次，避免每次输入法变化重复 lockFocus/draw
+    private var cachedAppIcon: NSImage?
 
     init(
         inputSourceManager: InputSourceManager,
@@ -65,16 +69,19 @@ class StatusBarController {
         } else {
             button.title = ""
             if let appIcon = NSApp.applicationIconImage {
-                let size = NSSize(width: 18, height: 18)
-                let resized = NSImage(size: size)
-                resized.lockFocus()
-                appIcon.draw(in: NSRect(origin: .zero, size: size),
-                             from: NSRect(origin: .zero, size: appIcon.size),
-                             operation: .sourceOver,
-                             fraction: 1.0)
-                resized.unlockFocus()
-                resized.isTemplate = false
-                button.image = resized
+                if cachedAppIcon == nil {
+                    let size = NSSize(width: 18, height: 18)
+                    let resized = NSImage(size: size)
+                    resized.lockFocus()
+                    appIcon.draw(in: NSRect(origin: .zero, size: size),
+                                 from: NSRect(origin: .zero, size: appIcon.size),
+                                 operation: .sourceOver,
+                                 fraction: 1.0)
+                    resized.unlockFocus()
+                    resized.isTemplate = false
+                    cachedAppIcon = resized
+                }
+                button.image = cachedAppIcon
                 button.imagePosition = .imageOnly
             } else {
                 let config = NSImage.SymbolConfiguration(pointSize: 14, weight: .medium)
@@ -151,7 +158,7 @@ class StatusBarController {
             }
             if ruleEngine.rules.count > 5 {
                 let more = NSMenuItem(
-                    title: String(localized: "  ... and \(ruleEngine.rules.count - 5) more"),
+                    title: String(format: String(localized: "  ... and %d more"), ruleEngine.rules.count - 5),
                     action: nil,
                     keyEquivalent: ""
                 )

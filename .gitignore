@@ -15,3 +15,5 @@ build/
 .build/
 Packages/
 .swiftpm/
+# Sparkle 更新签名私钥（严禁提交）
+signing/

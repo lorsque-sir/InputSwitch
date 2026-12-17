@@ -21,7 +21,7 @@ struct GeneralSettingsView: View {
                         Text(source.localizedName).tag(source.id)
                     }
                 }
-                Text("If no rule matches the active app, switch to this input source.")
+                Text(String(localized: "If no rule matches the active app, switch to this input source."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -31,36 +31,36 @@ struct GeneralSettingsView: View {
                     get: { launchAtLoginManager.isEnabled },
                     set: { _ in launchAtLoginManager.toggle() }
                 ))
-                Text("Automatically start when you log in.")
+                Text(String(localized: "Automatically start when you log in."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
             Section(String(localized: "Feedback")) {
                 Toggle(String(localized: "Sound Effects"), isOn: $soundManager.isEnabled)
-                Text("Subtle audio cues when input source switches.")
+                Text(String(localized: "Subtle audio cues when input source switches."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
                 Toggle(String(localized: "Visual Indicator"), isOn: $indicatorEnabled)
-                Text("Show a floating indicator briefly when input source changes.")
+                Text(String(localized: "Show a floating indicator briefly when input source changes."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
                 Toggle(String(localized: "Show on App Switch"), isOn: $indicatorOnAppSwitchEnabled)
-                Text("Show the current input source indicator every time you switch apps.")
+                Text(String(localized: "Show the current input source indicator every time you switch apps."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
                 Toggle(String(localized: "Menu Bar Flag"), isOn: $menuBarFlagEnabled)
-                Text("Show country flag emoji instead of app icon in the menu bar.")
+                Text(String(localized: "Show country flag emoji instead of app icon in the menu bar."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
             Section(String(localized: "Notifications")) {
                 Toggle(String(localized: "Show System Notification"), isOn: $notificationManager.isEnabled)
-                Text("Show a system notification when input source switches.")
+                Text(String(localized: "Show a system notification when input source switches."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

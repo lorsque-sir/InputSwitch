@@ -30,6 +30,8 @@
 	<string>NSApplication</string>
 	<key>SUFeedURL</key>
 	<string>https://raw.githubusercontent.com/lorsque-sir/InputSwitch/main/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>FHrRVtdXrhS5HcgARXzExvJjmTNr34e+d0iWfeemZEc=</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 </dict>

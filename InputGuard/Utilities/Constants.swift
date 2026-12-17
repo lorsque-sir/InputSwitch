@@ -4,6 +4,7 @@ enum Constants {
     static let rulesKey = "InputGuard_Rules"
     static let fallbackInputSourceKey = "InputGuard_FallbackInputSource"
     static let guardEnabledKey = "InputGuard_GuardEnabled"
+    static let lockedEnabledKey = "InputGuard_LockedEnabled"
     static let soundEnabledKey = "InputGuard_SoundEnabled"
     static let notificationEnabledKey = "InputGuard_NotificationEnabled"
     static let indicatorEnabledKey = "InputGuard_IndicatorEnabled"

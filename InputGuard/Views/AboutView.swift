@@ -19,7 +19,7 @@ struct AboutView: View {
                 .font(.body)
                 .foregroundStyle(.secondary)
 
-            Text("Automatically switch and guard your input sources on macOS.")
+            Text(String(localized: "Automatically switch and guard your input sources on macOS."))
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

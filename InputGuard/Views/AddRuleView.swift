@@ -141,6 +141,10 @@ struct AddRuleView: View {
             inputSourceID: selectedInputSourceID,
             inputSourceName: inputSourceName
         )
-        ruleEngine.addRule(rule)
+        if editingRule != nil {
+            ruleEngine.updateRule(rule)
+        } else {
+            ruleEngine.addRule(rule)
+        }
     }
 }

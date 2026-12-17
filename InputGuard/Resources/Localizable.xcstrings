@@ -1,554 +1,1189 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "%@ %@" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ %2$@" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "%1$@ %2$@" } }
-      }
-    },
-    "© 2026 InputGuard. Licensed under MIT." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "© 2026 InputGuard。基于 MIT 许可证发布。" } }
-      }
-    },
-    "100% local, no data collection" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "100% 本地运行，不收集数据" } }
-      }
-    },
-    "About" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "关于" } }
-      }
-    },
-    "Accessibility" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "辅助功能" } }
-      }
-    },
-    "Accessibility Permission" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "辅助功能权限" } }
-      }
-    },
-    "Accessibility Permission Notice" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "InputGuard 仅用此权限注册全局快捷键（⌘⌥P）和切换输入法；不会读取你的屏幕或键盘输入，也不会上传任何数据。" } }
-      }
-    },
-    "Accessibility Usage Detail" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "用途：全局快捷键 ⌘⌥P（系统级监听）和切换输入法（TISSelectInputSource）。检测当前应用走系统通知，无需此权限。" } }
-      }
-    },
-    "Accessibility: Granted" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "辅助功能：已授权" } }
-      }
-    },
-    "Accessibility: Not Granted" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "辅助功能：未授权" } }
-      }
-    },
-    "Add a rule to automatically switch input sources when an app is active." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "添加规则以在切换应用时自动切换输入法。" } }
-      }
-    },
-    "Add New Rule" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "添加新规则" } }
-      }
-    },
-    "Add Rule" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "添加规则" } }
-      }
-    },
-    "Anti-reset protection" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "防重置保护" } }
-      }
-    },
-    "Automatically restores your preferred input source" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "自动恢复你的首选输入法" } }
-      }
-    },
-    "Automatically start when you log in." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "登录时自动启动。" } }
-      }
-    },
-    "Automatically switch and guard your input sources on macOS." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在 macOS 上自动切换并守护你的输入法。" } }
-      }
-    },
-    "Automatically switch and protect your input sources on macOS." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在 macOS 上自动切换并保护你的输入法。" } }
-      }
-    },
-    "Back" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "上一步" } }
-      }
-    },
-    "Cancel" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "取消" } }
-      }
-    },
-    "Check for Updates" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "检查更新" } }
-      }
-    },
-    "Check for Updates..." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "检查更新..." } }
-      }
-    },
-    "Choose from Applications..." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "从应用程序文件夹选择..." } }
-      }
-    },
-    "Create First Rule" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "创建第一条规则" } }
-      }
-    },
-    "Default Input Source" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "默认输入法" } }
-      }
-    },
-    "Delete" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "删除" } }
-      }
-    },
-    "Detects if macOS silently resets your input source" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "检测 macOS 是否静默重置输入法" } }
-      }
-    },
-    "Distinguishes your manual switches from system resets" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "区分手动切换和系统重置" } }
-      }
-    },
-    "Edit" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "编辑" } }
-      }
-    },
-    "Edit Rule" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "编辑规则" } }
-      }
-    },
-    "Enable Guard" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "启用守护" } }
-      }
-    },
-    "Export" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "导出" } }
-      }
-    },
-    "Fallback Behavior" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "后备行为" } }
-      }
-    },
-    "Feedback" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "反馈" } }
-      }
-    },
-    "General" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "通用" } }
-      }
-    },
-    "Get Started" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "开始使用" } }
-      }
-    },
-    "Grant Accessibility Permission" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "授予辅助功能权限" } }
-      }
-    },
-    "Guard" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "守护" } }
-      }
-    },
-    "Guard Mode" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "守护模式" } }
-      }
-    },
-    "Guard: OFF" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "守护：关闭" } }
-      }
-    },
-    "Guard: ON" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "守护：开启" } }
-      }
-    },
-    "Hotkey" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "快捷键" } }
-      }
-    },
-    "How it works" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "工作原理" } }
-      }
-    },
-    "If no rule matches the active app, switch to this input source." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "如果没有匹配规则，则切换到此输入法。" } }
-      }
-    },
-    "Import" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "导入" } }
-      }
-    },
-    "Import file contains invalid rules" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "导入文件包含无效规则" } }
-      }
-    },
-    "Import file is empty" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "导入文件为空" } }
-      }
-    },
-    "Independent Implementation Notice" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "本项目为独立实现，与 InputSwitcher 无任何关联。" } }
-      }
-    },
-    "Input Guard" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法守护" } }
-      }
-    },
-    "Input Source" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法" } }
-      }
-    },
-    "Input Source Guard" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法守护" } }
-      }
-    },
-    "Input source lock mode" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法锁定模式" } }
-      }
-    },
-    "Input Source Switched" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法已切换" } }
-      }
-    },
-    "InputGuard" : {},
-    "InputGuard monitors your input source in real-time. If macOS silently resets it, InputGuard restores it automatically." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "InputGuard 实时监控你的输入法。若 macOS 静默重置，InputGuard 会自动恢复。" } }
-      }
-    },
-    "Launch at Login" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "登录时启动" } }
-      }
-    },
-    "Lock Input Source" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "锁定输入法" } }
-      }
-    },
-    "Lock Mode" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "锁定模式" } }
-      }
-    },
-    "Lock Mode: OFF" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "锁定模式：关闭" } }
-      }
-    },
-    "Lock Mode: ON" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "锁定模式：开启" } }
-      }
-    },
-    "Locked to: %@" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已锁定到：%@" } }
-      }
-    },
-    "Menu Bar Flag" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "菜单栏国旗" } }
-      }
-    },
-    "Monitors input source changes in real-time" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "实时监控输入法变化" } }
-      }
-    },
-    "Next" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "下一步" } }
-      }
-    },
-    "No Rules Yet" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "暂无规则" } }
-      }
-    },
-    "None (Do nothing)" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "无（不操作）" } }
-      }
-    },
-    "Notifications" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "通知" } }
-      }
-    },
-    "Open Settings" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "打开设置" } }
-      }
-    },
-    "Open Settings from the menu bar to add your first rule. InputGuard will start guarding your input source immediately." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "从菜单栏打开设置以添加第一条规则。InputGuard 会立即开始守护你的输入法。" } }
-      }
-    },
-    "Per-app automatic switching" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "按应用自动切换" } }
-      }
-    },
-    "Permission granted!" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "权限已授予！" } }
-      }
-    },
-    "Press ⌘⌥P to quickly pause/resume auto-switching." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "按 ⌘⌥P 快速暂停/恢复自动切换。" } }
-      }
-    },
-    "Prevents macOS from silently resetting your input source." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "防止 macOS 静默重置你的输入法。" } }
-      }
-    },
-    "Prevents system input source resets" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "防止系统重置输入法" } }
-      }
-    },
-    "Quit InputGuard" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "退出 InputGuard" } }
-      }
-    },
-    "Rule Management" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "规则管理" } }
-      }
-    },
-    "Rules" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "规则" } }
-      }
-    },
-    "Running Apps" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "运行中的应用" } }
-      }
-    },
-    "Save" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "保存" } }
-      }
-    },
-    "Select Input Source" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择输入法" } }
-      }
-    },
-    "Select Running App" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "选择运行中的应用" } }
-      }
-    },
-    "Selected:" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "已选择：" } }
-      }
-    },
-    "Settings..." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "设置..." } }
-      }
-    },
-    "Show a floating indicator briefly when input source changes." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法切换时短暂显示浮动指示器。" } }
-      }
-    },
-    "Show on App Switch" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换应用时显示" } }
-      }
-    },
-    "Show the current input source indicator every time you switch apps." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "每次切换应用时短暂显示当前输入法。" } }
-      }
-    },
-    "Show a system notification when input source switches." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法切换时显示系统通知。" } }
-      }
-    },
-    "Show country flag emoji instead of app icon in the menu bar." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "在菜单栏显示国旗 emoji 而非应用图标。" } }
-      }
-    },
-    "Show System Notification" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "显示系统通知" } }
-      }
-    },
-    "Sound Effects" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "音效" } }
-      }
-    },
-    "Startup" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "启动" } }
-      }
-    },
-    "Subtle audio cues when input source switches." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "输入法切换时播放轻微提示音。" } }
-      }
-    },
-    "Switch To" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换到" } }
-      }
-    },
-    "Target App" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "目标应用" } }
-      }
-    },
-    "This will replace all current rules with defaults based on your installed apps." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "此操作会用基于已安装应用的默认规则替换当前所有规则。" } }
-      }
-    },
-    "Toggle Guard" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "切换守护" } }
-      }
-    },
-    "Version %@ (%@)" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Version %1$@ (%2$@)" } },
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "版本 %1$@（%2$@）" } }
-      }
-    },
-    "Visual Indicator" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "浮动指示器" } }
-      }
-    },
-    "Welcome to InputGuard" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "欢迎使用 InputGuard" } }
-      }
-    },
-    "When enabled, InputGuard will automatically restore your input source if macOS resets it unexpectedly." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "启用后，若 macOS 意外重置输入法，InputGuard 将自动恢复。" } }
-      }
-    },
-    "When locked, your current input source will be maintained regardless of app switching rules." : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "锁定后，无论应用切换规则如何，都会保持当前输入法。" } }
-      }
-    },
-    "You're All Set!" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "一切准备就绪！" } }
-      }
-    },
-    "rules" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "条规则" } }
-      }
-    },
-    "  ... and %@ more" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "  ... 还有 %@ 条" } }
-      }
-    },
-    "  ... and %lld more" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "  ... 还有 %lld 条" } }
-      }
-    },
-    "Current:" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "当前：" } }
-      }
-    },
-    "Reset" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重置" } }
-      }
-    },
-    "Reset to Defaults" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重置为默认" } }
-      }
-    },
-    "Reset to default rules?" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "重置为默认规则？" } }
-      }
-    },
-    "⌘⌥P to pause/resume" : {
-      "localizations" : {
-        "zh-Hans" : { "stringUnit" : { "state" : "translated", "value" : "⌘⌥P 暂停/恢复" } }
+  "sourceLanguage": "en",
+  "strings": {
+    "  ... and %@ more": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  ... 还有 %@ 条"
+          }
+        }
+      }
+    },
+    "  ... and %d more": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  ... 还有 %d 条"
+          }
+        }
+      }
+    },
+    "  ... and %lld more": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "  ... 还有 %lld 条"
+          }
+        }
+      }
+    },
+    "%@ %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "100% local, no data collection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100% 本地运行，不收集数据"
+          }
+        }
+      }
+    },
+    "About": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于"
+          }
+        }
+      }
+    },
+    "Accessibility": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辅助功能"
+          }
+        }
+      }
+    },
+    "Accessibility Permission": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辅助功能权限"
+          }
+        }
+      }
+    },
+    "Accessibility Permission Notice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "InputGuard 仅用此权限注册全局快捷键（⌘⌥P）和切换输入法；不会读取你的屏幕或键盘输入，也不会上传任何数据。"
+          }
+        }
+      }
+    },
+    "Accessibility Usage Detail": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用途：全局快捷键 ⌘⌥P（系统级监听）和切换输入法（TISSelectInputSource）。检测当前应用走系统通知，无需此权限。"
+          }
+        }
+      }
+    },
+    "Accessibility: Granted": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辅助功能：已授权"
+          }
+        }
+      }
+    },
+    "Accessibility: Not Granted": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "辅助功能：未授权"
+          }
+        }
+      }
+    },
+    "Add New Rule": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加新规则"
+          }
+        }
+      }
+    },
+    "Add Rule": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加规则"
+          }
+        }
+      }
+    },
+    "Add a rule to automatically switch input sources when an app is active.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加规则以在切换应用时自动切换输入法。"
+          }
+        }
+      }
+    },
+    "Anti-reset protection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "防重置保护"
+          }
+        }
+      }
+    },
+    "Automatically restores your preferred input source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动恢复你的首选输入法"
+          }
+        }
+      }
+    },
+    "Automatically start when you log in.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时自动启动。"
+          }
+        }
+      }
+    },
+    "Automatically switch and guard your input sources on macOS.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 macOS 上自动切换并守护你的输入法。"
+          }
+        }
+      }
+    },
+    "Automatically switch and protect your input sources on macOS.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 macOS 上自动切换并保护你的输入法。"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一步"
+          }
+        }
+      }
+    },
+    "Blocked manual switch, restored to %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已阻止手动切换，已恢复为 %@"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        }
+      }
+    },
+    "Check for Updates": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查更新"
+          }
+        }
+      }
+    },
+    "Check for Updates...": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查更新..."
+          }
+        }
+      }
+    },
+    "Choose from Applications...": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从应用程序文件夹选择..."
+          }
+        }
+      }
+    },
+    "Create First Rule": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建第一条规则"
+          }
+        }
+      }
+    },
+    "Current:": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前："
+          }
+        }
+      }
+    },
+    "Default Input Source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "默认输入法"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
+          }
+        }
+      }
+    },
+    "Detects if macOS silently resets your input source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检测 macOS 是否静默重置输入法"
+          }
+        }
+      }
+    },
+    "Distinguishes your manual switches from system resets": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "区分手动切换和系统重置"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑"
+          }
+        }
+      }
+    },
+    "Edit Rule": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑规则"
+          }
+        }
+      }
+    },
+    "Enable Guard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用守护"
+          }
+        }
+      }
+    },
+    "Export": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出"
+          }
+        }
+      }
+    },
+    "Fallback Behavior": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后备行为"
+          }
+        }
+      }
+    },
+    "Feedback": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反馈"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用"
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始使用"
+          }
+        }
+      }
+    },
+    "Grant Accessibility Permission": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "授予辅助功能权限"
+          }
+        }
+      }
+    },
+    "Guard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "守护"
+          }
+        }
+      }
+    },
+    "Guard Mode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "守护模式"
+          }
+        }
+      }
+    },
+    "Guard: OFF": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "守护：关闭"
+          }
+        }
+      }
+    },
+    "Guard: ON": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "守护：开启"
+          }
+        }
+      }
+    },
+    "Hotkey": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷键"
+          }
+        }
+      }
+    },
+    "How it works": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "工作原理"
+          }
+        }
+      }
+    },
+    "If no rule matches the active app, switch to this input source.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果没有匹配规则，则切换到此输入法。"
+          }
+        }
+      }
+    },
+    "Import": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入"
+          }
+        }
+      }
+    },
+    "Import file contains invalid rules": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入文件包含无效规则"
+          }
+        }
+      }
+    },
+    "Import file is empty": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入文件为空"
+          }
+        }
+      }
+    },
+    "Independent Implementation Notice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本项目为独立实现，与 InputSwitcher 无任何关联。"
+          }
+        }
+      }
+    },
+    "Input Guard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法守护"
+          }
+        }
+      }
+    },
+    "Input Source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法"
+          }
+        }
+      }
+    },
+    "Input Source Guard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法守护"
+          }
+        }
+      }
+    },
+    "Input Source Locked": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法已锁定"
+          }
+        }
+      }
+    },
+    "Input Source Switched": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法已切换"
+          }
+        }
+      }
+    },
+    "Input source lock mode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法锁定模式"
+          }
+        }
+      }
+    },
+    "InputGuard": {},
+    "InputGuard monitors your input source in real-time. If macOS silently resets it, InputGuard restores it automatically.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "InputGuard 实时监控你的输入法。若 macOS 静默重置，InputGuard 会自动恢复。"
+          }
+        }
+      }
+    },
+    "Launch at Login": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "登录时启动"
+          }
+        }
+      }
+    },
+    "Lock Input Source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定输入法"
+          }
+        }
+      }
+    },
+    "Lock Mode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定模式"
+          }
+        }
+      }
+    },
+    "Lock Mode: OFF": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定模式：关闭"
+          }
+        }
+      }
+    },
+    "Lock Mode: ON": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定模式：开启"
+          }
+        }
+      }
+    },
+    "Locked to:": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定为："
+          }
+        }
+      }
+    },
+    "Locked to: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已锁定到：%@"
+          }
+        }
+      }
+    },
+    "Menu Bar Flag": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单栏国旗"
+          }
+        }
+      }
+    },
+    "Monitors input source changes in real-time": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实时监控输入法变化"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一步"
+          }
+        }
+      }
+    },
+    "No Rules Yet": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无规则"
+          }
+        }
+      }
+    },
+    "None (Do nothing)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无（不操作）"
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        }
+      }
+    },
+    "Open Settings from the menu bar to add your first rule. InputGuard will start guarding your input source immediately.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从菜单栏打开设置以添加第一条规则。InputGuard 会立即开始守护你的输入法。"
+          }
+        }
+      }
+    },
+    "Per-app automatic switching": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按应用自动切换"
+          }
+        }
+      }
+    },
+    "Permission granted!": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "权限已授予！"
+          }
+        }
+      }
+    },
+    "Press ⌘⌥P to quickly pause/resume auto-switching.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按 ⌘⌥P 快速暂停/恢复自动切换。"
+          }
+        }
+      }
+    },
+    "Prevents macOS from silently resetting your input source.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "防止 macOS 静默重置你的输入法。"
+          }
+        }
+      }
+    },
+    "Prevents system input source resets": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "防止系统重置输入法"
+          }
+        }
+      }
+    },
+    "Quit InputGuard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出 InputGuard"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置"
+          }
+        }
+      }
+    },
+    "Reset to Defaults": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置为默认"
+          }
+        }
+      }
+    },
+    "Reset to default rules?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置为默认规则？"
+          }
+        }
+      }
+    },
+    "Rule Management": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则管理"
+          }
+        }
+      }
+    },
+    "Rule count exceeds 500": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则数量不能超过 500 条"
+          }
+        }
+      }
+    },
+    "Rule file exceeds 1 MB": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则文件不能超过 1 MB"
+          }
+        }
+      }
+    },
+    "Rule file format is invalid": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则文件格式无效"
+          }
+        }
+      }
+    },
+    "Rule file is empty": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则文件为空"
+          }
+        }
+      }
+    },
+    "Rules": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则"
+          }
+        }
+      }
+    },
+    "Running Apps": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行中的应用"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存"
+          }
+        }
+      }
+    },
+    "Select Input Source": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择输入法"
+          }
+        }
+      }
+    },
+    "Select Running App": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择运行中的应用"
+          }
+        }
+      }
+    },
+    "Selected:": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已选择："
+          }
+        }
+      }
+    },
+    "Settings...": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置..."
+          }
+        }
+      }
+    },
+    "Show System Notification": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示系统通知"
+          }
+        }
+      }
+    },
+    "Show a floating indicator briefly when input source changes.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法切换时短暂显示浮动指示器。"
+          }
+        }
+      }
+    },
+    "Show a system notification when input source switches.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法切换时显示系统通知。"
+          }
+        }
+      }
+    },
+    "Show country flag emoji instead of app icon in the menu bar.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在菜单栏显示国旗 emoji 而非应用图标。"
+          }
+        }
+      }
+    },
+    "Show on App Switch": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换应用时显示"
+          }
+        }
+      }
+    },
+    "Show the current input source indicator every time you switch apps.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每次切换应用时短暂显示当前输入法。"
+          }
+        }
+      }
+    },
+    "Sound Effects": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音效"
+          }
+        }
+      }
+    },
+    "Startup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启动"
+          }
+        }
+      }
+    },
+    "Subtle audio cues when input source switches.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入法切换时播放轻微提示音。"
+          }
+        }
+      }
+    },
+    "Switch To": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换到"
+          }
+        }
+      }
+    },
+    "Target App": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标应用"
+          }
+        }
+      }
+    },
+    "This will replace all current rules with defaults based on your installed apps.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此操作会用基于已安装应用的默认规则替换当前所有规则。"
+          }
+        }
+      }
+    },
+    "Toggle Guard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换守护"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %1$@ (%2$@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %1$@（%2$@）"
+          }
+        }
+      }
+    },
+    "Visual Indicator": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浮动指示器"
+          }
+        }
+      }
+    },
+    "Welcome to InputGuard": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欢迎使用 InputGuard"
+          }
+        }
+      }
+    },
+    "When enabled, InputGuard will automatically restore your input source if macOS resets it unexpectedly.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "启用后，若 macOS 意外重置输入法，InputGuard 将自动恢复。"
+          }
+        }
+      }
+    },
+    "When locked, your current input source will be maintained regardless of app switching rules.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定后，无论应用切换规则如何，都会保持当前输入法。"
+          }
+        }
+      }
+    },
+    "You're All Set!": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一切准备就绪！"
+          }
+        }
+      }
+    },
+    "rules": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "条规则"
+          }
+        }
+      }
+    },
+    "© 2026 InputGuard. Licensed under MIT.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "© 2026 InputGuard。基于 MIT 许可证发布。"
+          }
+        }
+      }
+    },
+    "⌘⌥P to pause/resume": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘⌥P 暂停/恢复"
+          }
+        }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

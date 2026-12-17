@@ -9,6 +9,9 @@ class InputSourceManager: ObservableObject {
     @Published var installedInputSources: [InputSource] = []
 
     private var distributedObserver: NSObjectProtocol?
+    private var enabledObserver: NSObjectProtocol?
+    /// 缓存系统输入源列表：TISCreateInputSourceList 开销较大，仅在启用列表变化时重建
+    private var cachedTISInputSources: [TISInputSource]?
 
     private var inputSourceChangeHandlers: [(String, String) -> Void] = []
 
@@ -42,7 +45,7 @@ class InputSourceManager: ObservableObject {
             }
         }
 
-        DistributedNotificationCenter.default().addObserver(
+        enabledObserver = DistributedNotificationCenter.default().addObserver(
             forName: NSNotification.Name(kTISNotifyEnabledKeyboardInputSourcesChanged as String),
             object: nil,
             queue: .main
@@ -56,12 +59,17 @@ class InputSourceManager: ObservableObject {
             DistributedNotificationCenter.default().removeObserver(observer)
             distributedObserver = nil
         }
+        if let observer = enabledObserver {
+            DistributedNotificationCenter.default().removeObserver(observer)
+            enabledObserver = nil
+        }
     }
 
     func refreshInstalledSources() {
         guard let sourceList = TISCreateInputSourceList(nil, false)?.takeRetainedValue() as? [TISInputSource] else {
             return
         }
+        cachedTISInputSources = sourceList
 
         installedInputSources = sourceList.compactMap { source -> InputSource? in
             guard let idRaw = TISGetInputSourceProperty(source, kTISPropertyInputSourceID) else {
@@ -115,7 +123,13 @@ class InputSourceManager: ObservableObject {
     /// 在所有键盘输入源中查找被选中的输入法（非纯键盘布局类型）
     /// Apple 文档：kTISCategoryKeyboardInputSource 中恰好有一个 isSelected=true
     private func findSelectedInputMethod() -> TISInputSource? {
-        guard let allSources = TISCreateInputSourceList(nil, false)?.takeRetainedValue() as? [TISInputSource] else {
+        let allSources: [TISInputSource]
+        if let cached = cachedTISInputSources {
+            allSources = cached
+        } else if let fetched = TISCreateInputSourceList(nil, false)?.takeRetainedValue() as? [TISInputSource] {
+            cachedTISInputSources = fetched
+            allSources = fetched
+        } else {
             return nil
         }
 
