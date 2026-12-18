@@ -359,29 +359,14 @@ class InputGuardEngine: ObservableObject {
     }
 }
 
-防重置核心逻辑:
+防重置核心逻辑（v1.0.11 起；完整决策见 ADR-0002 / ADR-0006 / ADR-0007）:
 
-
-
-
-
-监听 kTISNotifySelectedKeyboardInputSourceChanged 通知
-
-
-
-对比当前输入法与期望输入法，判断是否为"意外切换"
-
-
-
-通过时间戳差异（< 100ms 通常是系统自动行为）和事件来源区分用户主动切换 vs 系统重置
-
-
-
-若为系统重置，使用 TISSelectInputSource() 立即切回
-
-
-
-加入防抖机制避免无限循环
+- 监听 kTISNotifySelectedKeyboardInputSourceChanged 通知，并以 0.5s 看门狗兜底丢失的通知
+- 统一 reconcileNow(trigger:) 状态机：对比当前输入法与持久化的期望输入法（InputGuard_ExpectedInputSource）
+- 锁定模式：任何偏离立即恢复；非锁定模式：规则目标强制恢复，输入源变更仅在疑似系统重置（IME → ABC/US 布局）且距用户活动 ≥350ms 时恢复，否则采纳当前值
+- 恢复失败指数退避重试（0.25s 起、4s 封顶，直到成功）；成功后稳定 1.5s 重置重试状态
+- 切换通道：第三方输入法优先走 TSM 端口让焦点 App 自己切，未生效则回退 TISSelectInputSource，以实际选中状态为成功判据
+- 日志写入 ~/Library/Logs/InputGuard/inputguard.log（2MB 轮转，保留 2 个归档）
 
 模块 D: RuleEngine（规则引擎）
 

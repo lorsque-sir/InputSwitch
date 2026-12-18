@@ -44,6 +44,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         )
         ruleEngine.loadRules()
         inputSourceManager.startObserving()
+        Logger.shared.log("Application launched: version=\(Constants.appVersion) (\(Constants.buildNumber)), current=\(inputSourceManager.currentInputSourceID), locked=\(guardEngine.isLocked), preferred=\(ruleEngine.preferredInputSourceID ?? "nil")")
 
         statusBarController = StatusBarController(
             inputSourceManager: inputSourceManager,
@@ -83,6 +84,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             openSettingsWindow()
         }
         return true
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        Logger.shared.log("Application terminating")
     }
 
     /// 打开设置窗口（手动 NSWindow + NSHostingView，兼容 LSUIElement）
@@ -150,32 +155,32 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         appSwitchMonitor.onAppSwitch = { [weak self] app in
             guard let self, let bundleID = app.bundleIdentifier else { return }
 
-            if let rule = self.ruleEngine.matchRule(for: bundleID) {
-                let targetID = rule.inputSourceID
-                if self.inputSourceManager.currentInputSourceID != targetID {
-                    if self.inputSourceManager.switchTo(id: targetID) {
+            if self.guardEngine.isLocked {
+                // 锁定模式：忽略按应用切换规则，只确保仍停留在锁定的输入法上
+                self.guardEngine.reconcileNow(trigger: .rule)
+            } else {
+                let targetID: String? = self.ruleEngine.matchRule(for: bundleID)?.inputSourceID
+                    ?? self.ruleEngine.fallbackInputSourceID
+                if let targetID, !targetID.isEmpty {
+                    let targetName = self.inputSourceManager.inputSourceName(for: targetID) ?? targetID
+                    let appName = app.localizedName ?? bundleID
+                    if self.inputSourceManager.currentInputSourceID != targetID {
+                        if self.inputSourceManager.switchTo(id: targetID) {
+                            self.guardEngine.setExpectedInputSource(targetID)
+                            self.soundManager.playSwitch()
+                            self.notificationManager.sendSwitchNotification(to: targetName, app: appName)
+                        } else {
+                            // 切换失败也把期望值设为规则目标，由守护引擎退避重试
+                            Logger.shared.error("Rule switch to \(targetID) for \(bundleID) failed; guard will retry")
+                            self.guardEngine.setExpectedInputSource(targetID)
+                        }
+                    } else {
+                        // 状态已是目标输入法，但输入法控制器可能被系统打断而失效；通过 TSM 重申一次以修复激活
+                        self.inputSourceManager.reassert(id: targetID)
                         self.guardEngine.setExpectedInputSource(targetID)
-                        self.soundManager.playSwitch()
-                        self.notificationManager.sendSwitchNotification(
-                            to: self.inputSourceManager.inputSourceName(for: targetID) ?? targetID,
-                            app: app.localizedName ?? bundleID
-                        )
                     }
                 } else {
-                    self.guardEngine.setExpectedInputSource(targetID)
-                }
-            } else if let fallbackID = self.ruleEngine.fallbackInputSourceID {
-                if self.inputSourceManager.currentInputSourceID != fallbackID {
-                    if self.inputSourceManager.switchTo(id: fallbackID) {
-                        self.guardEngine.setExpectedInputSource(fallbackID)
-                        self.soundManager.playSwitch()
-                        self.notificationManager.sendSwitchNotification(
-                            to: self.inputSourceManager.inputSourceName(for: fallbackID) ?? fallbackID,
-                            app: app.localizedName ?? bundleID
-                        )
-                    }
-                } else {
-                    self.guardEngine.setExpectedInputSource(fallbackID)
+                    self.guardEngine.reconcileNow(trigger: .rule)
                 }
             }
 
@@ -206,6 +211,11 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 restoredTo: self.inputSourceManager.inputSourceName(for: restoredID) ?? restoredID
             )
         }
+        // 启动时确定期望输入法：优先使用持久化的值；首次运行时锁定模式取配置的首选输入法，否则取当前输入法
+        guardEngine.seedExpectedIfNeeded(
+            preferredID: ruleEngine.preferredInputSourceID,
+            currentID: inputSourceManager.currentInputSourceID
+        )
         guardEngine.startGuarding()
     }
 

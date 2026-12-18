@@ -2,16 +2,28 @@ import XCTest
 @testable import InputGuard
 
 final class RuleEngineTests: XCTestCase {
+    private var suiteName = ""
+    private var defaults: UserDefaults!
+
     override func setUp() {
         super.setUp()
-        let ud = UserDefaults.standard
-        ud.removeObject(forKey: "InputGuard_Rules")
-        ud.removeObject(forKey: "InputGuard_HasLoadedDefaultRules")
-        ud.removeObject(forKey: "InputGuard_FallbackInputSourceID")
+        suiteName = "InputGuardTests-RuleEngine-\(UUID().uuidString)"
+        defaults = UserDefaults(suiteName: suiteName)!
+        defaults.removePersistentDomain(forName: suiteName)
+    }
+
+    override func tearDown() {
+        defaults.removePersistentDomain(forName: suiteName)
+        defaults = nil
+        super.tearDown()
+    }
+
+    private func makeEngine() -> RuleEngine {
+        RuleEngine(defaults: defaults)
     }
 
     func testImportRejectsOversizedFile() {
-        let engine = RuleEngine()
+        let engine = makeEngine()
         let oversized = Data(repeating: 0x20, count: 1_048_577)
         XCTAssertThrowsError(try engine.importRules(from: oversized)) { error in
             XCTAssertEqual(error as? RulesImportError, .fileTooLarge)
@@ -23,7 +35,7 @@ final class RuleEngineTests: XCTestCase {
             AppRule(appBundleID: "app.\($0)", appName: "A", inputSourceID: "abc", inputSourceName: "ABC")
         }
         let data = try JSONEncoder().encode(rules)
-        let engine = RuleEngine()
+        let engine = makeEngine()
         XCTAssertThrowsError(try engine.importRules(from: data)) { error in
             XCTAssertEqual(error as? RulesImportError, .tooManyRules)
         }
@@ -35,7 +47,7 @@ final class RuleEngineTests: XCTestCase {
             AppRule(appBundleID: "app.a", appName: "A2", inputSourceID: "abc", inputSourceName: "ABC"),
             AppRule(appBundleID: "app.b", appName: "B", inputSourceID: "abc", inputSourceName: "ABC"),
         ]
-        let engine = RuleEngine()
+        let engine = makeEngine()
         try engine.importRules(from: try JSONEncoder().encode(rules))
         XCTAssertEqual(engine.rules.count, 2)
         XCTAssertEqual(Set(engine.rules.map(\.appBundleID)), ["app.a", "app.b"])
@@ -45,29 +57,29 @@ final class RuleEngineTests: XCTestCase {
         let json = """
         [{"id":"not-a-uuid","appBundleID":"app.a","appName":"A","inputSourceID":"abc","inputSourceName":"ABC"}]
         """
-        let engine = RuleEngine()
+        let engine = makeEngine()
         XCTAssertNoThrow(try engine.importRules(from: Data(json.utf8)))
         XCTAssertEqual(engine.rules.count, 1)
         XCTAssertNotEqual(engine.rules[0].id, UUID(uuidString: "00000000-0000-0000-0000-000000000000")!)
     }
 
     func testCorruptedRulesFallBackToDefaults() {
-        UserDefaults.standard.set(Data("broken".utf8), forKey: "InputGuard_Rules")
-        UserDefaults.standard.set(true, forKey: "InputGuard_HasLoadedDefaultRules")
-        let engine = RuleEngine()
+        defaults.set(Data("broken".utf8), forKey: "InputGuard_Rules")
+        defaults.set(true, forKey: "InputGuard_HasLoadedDefaultRules")
+        let engine = makeEngine()
         XCTAssertFalse(engine.rules.isEmpty)
-        XCTAssertNotNil(UserDefaults.standard.data(forKey: "InputGuard_CorruptedRulesBackup"))
+        XCTAssertNotNil(defaults.data(forKey: "InputGuard_CorruptedRulesBackup"))
     }
 
     func testConfigureDefaultInputSourceMigratesUntouchedDefaults() {
-        let engine = RuleEngine()
+        let engine = makeEngine()
         engine.configureDefaultInputSource(id: "com.tencent.inputmethod.wetype.pinyin", name: "微信输入法")
         XCTAssertTrue(engine.rules.allSatisfy { $0.inputSourceID == "com.tencent.inputmethod.wetype.pinyin" })
         XCTAssertTrue(engine.rules.allSatisfy { $0.inputSourceName == "微信输入法" })
     }
 
     func testConfigureDefaultInputSourceKeepsCustomizedRules() {
-        let engine = RuleEngine()
+        let engine = makeEngine()
         let original = engine.rules[0]
         engine.updateRule(AppRule(
             id: original.id,
@@ -83,7 +95,7 @@ final class RuleEngineTests: XCTestCase {
     }
 
     func testUpdateRuleReplacesExistingRule() {
-        let engine = RuleEngine()
+        let engine = makeEngine()
         let original = engine.rules[0]
         let countBefore = engine.rules.count
         engine.updateRule(AppRule(
@@ -95,5 +107,31 @@ final class RuleEngineTests: XCTestCase {
         ))
         XCTAssertEqual(engine.rules.count, countBefore)
         XCTAssertEqual(engine.rules[0].inputSourceID, "com.tencent.inputmethod.wetype.pinyin")
+    }
+
+    // MARK: - Fallback 迁移与首选输入法
+
+    func testLegacyFallbackKeyIsMigrated() {
+        let wetype = "com.tencent.inputmethod.wetype.pinyin"
+        defaults.set(wetype, forKey: Constants.legacyFallbackInputSourceKey)
+        let engine = makeEngine()
+        XCTAssertEqual(engine.fallbackInputSourceID, wetype)
+        XCTAssertEqual(defaults.string(forKey: Constants.fallbackInputSourceKey), wetype)
+        XCTAssertEqual(engine.preferredInputSourceID, wetype)
+    }
+
+    func testNewFallbackKeyTakesPrecedenceOverLegacy() {
+        defaults.set("com.apple.keylayout.US", forKey: Constants.fallbackInputSourceKey)
+        defaults.set("com.tencent.inputmethod.wetype.pinyin", forKey: Constants.legacyFallbackInputSourceKey)
+        let engine = makeEngine()
+        XCTAssertEqual(engine.fallbackInputSourceID, "com.apple.keylayout.US")
+    }
+
+    func testPreferredInputSourceFallsBackToMostCommonRuleTarget() {
+        let engine = makeEngine()
+        XCTAssertNil(engine.fallbackInputSourceID)
+        engine.configureDefaultInputSource(id: "com.tencent.inputmethod.wetype.pinyin", name: "微信输入法")
+        // 无显式默认输入法时取规则中最常见的目标
+        XCTAssertEqual(engine.preferredInputSourceID, "com.tencent.inputmethod.wetype.pinyin")
     }
 }

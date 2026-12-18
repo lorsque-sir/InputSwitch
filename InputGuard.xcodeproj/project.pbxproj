@@ -35,6 +35,7 @@
 		B77EC9604CD03CC809BD9290 /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B63D07E10667FAF7EBC7A43 /* PermissionManager.swift */; };
 		D88FF9CDB8C5FB9DED0A5D7A /* AppRule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4401F6325A2AD7A6D76D1B /* AppRule.swift */; };
 		E25FD2A28117C01B134E8819 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7F17FA7AA19D1DB9FB7AB36F /* Assets.xcassets */; };
+		E749B9D52221B00A9539CDE1 /* TSMInputSwitcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33543750597F36DFC79C65F7 /* TSMInputSwitcher.swift */; };
 		ED41668E0D8DD2619A8C7AE3 /* InputGuardEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B320C26514A5C1317853EE0 /* InputGuardEngineTests.swift */; };
 		FD004801C27A3649F0F46460 /* UpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023036C90787B2C5815597DD /* UpdateManager.swift */; };
 /* End PBXBuildFile section */
@@ -60,6 +61,7 @@
 		2E886E80BA9E6CFBF5456D14 /* InputGuardTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InputGuardTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2F8873B06B200CD29C91A165 /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
 		307CC191FC4234F1F1406610 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		33543750597F36DFC79C65F7 /* TSMInputSwitcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSMInputSwitcher.swift; sourceTree = "<group>"; };
 		3D93A67B71A3DD3845622DE7 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
 		44CD0B8DF028B73EBE8C5A66 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		46AC55F97DCE7C016302D762 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
@@ -185,6 +187,7 @@
 				2B63D07E10667FAF7EBC7A43 /* PermissionManager.swift */,
 				E1F7A6D28A326174B20AF373 /* RuleEngine.swift */,
 				2F8873B06B200CD29C91A165 /* SoundManager.swift */,
+				33543750597F36DFC79C65F7 /* TSMInputSwitcher.swift */,
 				023036C90787B2C5815597DD /* UpdateManager.swift */,
 			);
 			path = Managers;
@@ -325,6 +328,7 @@
 				0A586A4B7BA39CD5AE75355A /* SettingsView.swift in Sources */,
 				82E8CD451392DFB154A5B9ED /* SoundManager.swift in Sources */,
 				5F96A8CEF8D842C3555CE127 /* StatusBarController.swift in Sources */,
+				E749B9D52221B00A9539CDE1 /* TSMInputSwitcher.swift in Sources */,
 				FD004801C27A3649F0F46460 /* UpdateManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -355,14 +359,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = InputGuard/InputGuard.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 13;
+				CURRENT_PROJECT_VERSION = 14;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = InputGuard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 1.0.11;
 				PRODUCT_NAME = InputGuard;
 				SDKROOT = macosx;
 			};
@@ -374,14 +378,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = InputGuard/InputGuard.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 13;
+				CURRENT_PROJECT_VERSION = 14;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = InputGuard/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0.10;
+				MARKETING_VERSION = 1.0.11;
 				PRODUCT_NAME = InputGuard;
 				SDKROOT = macosx;
 			};
@@ -457,6 +461,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -473,6 +478,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",

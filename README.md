@@ -28,7 +28,7 @@ macOS 在某些情况下会静默地将第三方输入法（微信输入法、�
 
 - **语言**: Swift 5.9+
 - **UI**: SwiftUI + AppKit
-- **输入法 API**: Carbon TIS (`TISSelectInputSource` 等)
+- **输入法 API**: Carbon TIS (`TISSelectInputSource` 等)；第三方输入法切换优先走 TSM 端口，失败回退 TIS（见 ADR-0006）
 - **最低系统**: macOS 14.0
 - **架构**: Universal Binary (Intel + Apple Silicon)
 - **依赖**: Sparkle 2.x (SPM)
@@ -44,6 +44,7 @@ InputGuard/
 │   └── InputSource.swift            # TISInputSource Swift 封装
 ├── Managers/
 │   ├── InputSourceManager.swift     # Carbon TIS API 封装
+│   ├── TSMInputSwitcher.swift       # TSM 端口切换（私有符号动态解析，TIS 回退）
 │   ├── AppSwitchMonitor.swift       # NSWorkspace 应用切换监听
 │   ├── InputGuardEngine.swift       # 防重置守护引擎（核心）
 │   ├── RuleEngine.swift             # 规则匹配 + 持久化
@@ -65,7 +66,7 @@ InputGuard/
 │   ├── OnboardingView.swift         # 首次使用引导
 │   └── AboutView.swift              # 关于
 ├── Utilities/
-│   ├── Logger.swift                 # os.Logger 日志
+│   ├── Logger.swift                 # os.Logger + 文件日志（~/Library/Logs/InputGuard，2MB 轮转）
 │   └── Constants.swift              # UserDefaults keys
 └── Resources/
     ├── Assets.xcassets              # 图标/颜色
@@ -107,6 +108,10 @@ xcodebuild -exportArchive \
 3. 授权辅助功能权限
 4. 菜单栏出现键盘图标
 
+## 排查
+
+守护日志写入 `~/Library/Logs/InputGuard/inputguard.log`（单文件 2MB 轮转，保留 2 个归档）。其中记录输入源变更、偏离检测（触发源、期望/当前输入法、锁定状态、secure input）、TSM/TIS 切换结果与重试退避；不记录按键内容。
+
 ## 默认规则
 
 首次启动时自动检测已安装应用并生成规则：
@@ -126,6 +131,8 @@ xcodebuild -exportArchive \
 - [ADR-0003](docs/adr/0003-default-rules-based-on-installed-apps.md): 智能默认规则
 - [ADR-0004](docs/adr/0004-sparkle-auto-update.md): Sparkle 自动更新
 - [ADR-0005](docs/adr/0005-no-app-sandbox.md): 不使用 App Sandbox
+- [ADR-0006](docs/adr/0006-tsm-input-source-switching-channel.md): 第三方输入法切换通道（TSM 端口优先 + TIS 回退）
+- [ADR-0007](docs/adr/0007-file-logging-for-diagnostics.md): 诊断日志落盘与轮转
 
 ## 参考
 

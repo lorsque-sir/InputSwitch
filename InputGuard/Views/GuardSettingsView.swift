@@ -43,7 +43,9 @@ struct GuardSettingsView: View {
                     HStack {
                         Image(systemName: "lock.fill")
                             .foregroundStyle(.orange)
-                        Text("\(String(localized: "Locked to:")) \(inputSourceManager.currentInputSourceName)")
+                        // 显示锁定的目标输入法（期望值），而不是当前实际输入法：
+                        // 被系统切走时这里仍应显示锁定目标，而不是让人误以为锁定目标变了
+                        Text(String(format: String(localized: "Locked to: %@"), guardEngine.expectedInputSourceName ?? "—"))
                             .font(.body)
                     }
                 }

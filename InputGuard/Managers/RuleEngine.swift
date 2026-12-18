@@ -21,9 +21,9 @@ class RuleEngine: ObservableObject {
     @Published var fallbackInputSourceID: String? {
         didSet {
             if let id = fallbackInputSourceID {
-                UserDefaults.standard.set(id, forKey: fallbackKey)
+                defaults.set(id, forKey: fallbackKey)
             } else {
-                UserDefaults.standard.removeObject(forKey: fallbackKey)
+                defaults.removeObject(forKey: fallbackKey)
             }
         }
     }
@@ -31,7 +31,8 @@ class RuleEngine: ObservableObject {
     private let rulesKey = "InputGuard_Rules"
     private let hasLoadedDefaultRulesKey = "InputGuard_HasLoadedDefaultRules"
     private let corruptedBackupKey = "InputGuard_CorruptedRulesBackup"
-    private let fallbackKey = "InputGuard_FallbackInputSourceID"
+    private let fallbackKey = Constants.fallbackInputSourceKey
+    private let defaults: UserDefaults
     private let maxImportSize = 1_048_576
     private let maxRuleCount = 500
 
@@ -39,9 +40,35 @@ class RuleEngine: ObservableObject {
     private(set) var defaultInputSourceID = "com.apple.keylayout.ABC"
     private(set) var defaultInputSourceName = "ABC"
 
-    init() {
-        fallbackInputSourceID = UserDefaults.standard.string(forKey: fallbackKey)
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        let stored = defaults.string(forKey: fallbackKey)
+        if let stored, !stored.isEmpty {
+            fallbackInputSourceID = stored
+        } else if let legacy = defaults.string(forKey: Constants.legacyFallbackInputSourceKey), !legacy.isEmpty {
+            // 旧版本把默认输入法存在另一个 key 下，从未被读取；迁移过来使其真正生效
+            fallbackInputSourceID = legacy
+            defaults.set(legacy, forKey: fallbackKey)
+            Logger.shared.log("Migrated legacy fallback input source: \(legacy)")
+        } else {
+            fallbackInputSourceID = nil
+        }
         loadRules()
+    }
+
+    /// 启动时为守护引擎推断的「首选输入法」：显式默认输入法优先，其次规则中最常用的目标，最后是默认规则目标
+    var preferredInputSourceID: String? {
+        if let fallbackInputSourceID, !fallbackInputSourceID.isEmpty {
+            return fallbackInputSourceID
+        }
+        var counts: [String: Int] = [:]
+        for rule in rules where !rule.inputSourceID.isEmpty {
+            counts[rule.inputSourceID, default: 0] += 1
+        }
+        if let mostCommon = counts.max(by: { $0.value < $1.value })?.key {
+            return mostCommon
+        }
+        return defaultInputSourceID.isEmpty ? nil : defaultInputSourceID
     }
 
     private var defaultRules: [AppRule] {
@@ -77,7 +104,7 @@ class RuleEngine: ObservableObject {
     }
 
     func loadRules() {
-        guard let data = UserDefaults.standard.data(forKey: rulesKey) else {
+        guard let data = defaults.data(forKey: rulesKey) else {
             rules = defaultRules
             saveRules()
             return
@@ -92,7 +119,7 @@ class RuleEngine: ObservableObject {
             }
         } catch {
             // 数据损坏：备份原始字节后回退默认规则，避免静默丢失用户数据
-            UserDefaults.standard.set(data, forKey: corruptedBackupKey)
+            defaults.set(data, forKey: corruptedBackupKey)
             Logger.shared.error("Rules decode failed, backed up corrupted data: \(error.localizedDescription)")
             rules = defaultRules
             saveRules()
@@ -101,9 +128,9 @@ class RuleEngine: ObservableObject {
 
     func saveRules() {
         if let encoded = try? JSONEncoder().encode(rules) {
-            UserDefaults.standard.set(encoded, forKey: rulesKey)
+            defaults.set(encoded, forKey: rulesKey)
         }
-        UserDefaults.standard.set(true, forKey: hasLoadedDefaultRulesKey)
+        defaults.set(true, forKey: hasLoadedDefaultRulesKey)
     }
 
     func matchRule(for bundleID: String) -> AppRule? {
