@@ -6,6 +6,22 @@
         <description>Most recent changes with links to updates.</description>
         <language>zh-Hans</language>
         <item>
+            <title>1.0.11</title>
+            <pubDate>Fri, 25 Dec 2026 17:27:31 +0800</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.0.11</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[修复偶发回退到 ABC 且无法切回微信输入法的问题：
+- 守护引擎重写为统一状态机，锁定模式无条件恢复，新增 0.5s 看门狗兜底丢失的通知
+- 恢复失败按 0.25s→4s 指数退避重试，期望输入法持久化，启动时按锁定/偏好恢复
+- 第三方输入法切换优先走 TSM 端口，校验实际状态，未生效回退 TIS
+- 修复兜底输入法配置从未加载的问题，并迁移旧配置键
+- 新增诊断日志 ~/Library/Logs/InputGuard/inputguard.log（2MB 轮转）
+]]></description>
+            <enclosure url="https://github.com/lorsque-sir/InputSwitch/releases/download/v1.0.11/InputGuard-1.0.11-14.zip" length="1400822" type="application/octet-stream" sparkle:edSignature="YXxXtbnl85remwqMNctu7zq7HmimwCCZsXAZeMuTXEOl2+lnpykA6pCvgB0dUaJoZf9lumw6C91TYXraWo2yBQ=="/>
+        </item>
+        <item>
             <title>1.0.10</title>
             <pubDate>Thu, 17 Dec 2026 20:29:08 +0800</pubDate>
             <link>https://github.com/lorsque-sir/InputSwitch</link>
